@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Museum Kecil Buat Kamu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{overflow:hidden;background:#bfe6ff}
+#canvas{position:fixed;inset:0}
+.ui{position:fixed;z-index:10;color:#fff}
+#hint{bottom:18px;left:50%;transform:translateX(-50%);background:rgba(20,60,90,.65);padding:9px 16px;border-radius:999px;font-size:13px;white-space:nowrap}
+#music{top:16px;right:16px;background:rgba(20,60,90,.6);border:0;color:#fff;padding:9px 14px;border-radius:999px}
+#joy{left:22px;bottom:70px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5)}
+#stick{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#fff}
+#caption{left:16px;right:16px;bottom:70px;background:rgba(10,35,55,.88);border-radius:18px;padding:18px;display:none}
+#caption h2{color:#bfe6ff;margin-bottom:6px}
+#caption button{float:right;background:none;border:0;color:#fff;font-size:20px}
+#letter{inset:0;display:none;place-items:center;background:rgba(10,40,70,.55);padding:20px}
+.card{background:#eef8ff;color:#174a6b;max-width:420px;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.card h1{font-size:26px;margin:10px 0}
+.card p{line-height:1.7}
+.card button{margin-top:18px;background:#5db9f5;color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:16px}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="canvas"></div>
+<button id="music" class="ui">♪ Musik: nyala</button>
+<div id="joy" class="ui"><div id="stick"></div></div>
+<div id="hint" class="ui">Kiri: jalan · Kanan: lihat · Ketuk foto</div>
+
+<div id="caption" class="ui">
+  <button onclick="this.parentElement.style.display='none'">×</button>
+  <h2 id="capTitle"></h2><p id="capText"></p>
+</div>
+
+<div id="letter" class="ui">
+  <div class="card">
+    <div style="font-size:52px">🎁</div>
+    <small>BUAT TEMENKU</small>
+    <h1>Makasih udah tumbuh bareng</h1>
+    <p>Ini museum kecil isinya kamu versi kecil. Lucu, polos, dan ternyata dari dulu udah sekeren sekarang. Semoga kita temenan terus sampai tua ya.</p>
+    <button onclick="document.getElementById('letter').style.display='none'">Simpan kenangan ♡</button>
+  </div>
+</div>
+
+<audio id="audio" loop src="musik.mp3"></audio>
+
+<script type="module">
+import * as THREE from 'three';
+
+// GANTI FOTO & CAPTION DI SINI
+const memories = [
+ {src:'foto1.jpg', title:'Waktu masih kecil banget', text:'Pipi tembem, senyumnya nggak berubah sampai sekarang.'},
+ {src:'foto2.jpg', title:'Masa TK / SD', text:'Dulu cita-citanya banyak banget, sekarang satu-satu kejadian.'},
+ {src:'foto3.jpg', title:'Foto favorit', text:'Yang ini selalu bikin ketawa kalau dilihat lagi.'},
+ {src:'foto4.jpg', title:'Bareng keluarga', text:'Awal semua cerita seru kamu dimulai dari sini.'},
+ {src:'foto5.jpg', title:'Udah mulai gede', text:'Mulai kelihatan versi kamu yang sekarang.'},
+ {src:'foto6.jpg', title:'Kenangan terakhir', text:'Kecilnya selesai, tapi ceritanya lanjut terus.'},
+];
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfe6ff);
+scene.fog = new THREE.Fog(0xbfe6ff, 8, 34);
+
+const camera = new THREE.PerspectiveCamera(68, innerWidth/innerHeight, .1, 100);
+camera.position.set(0,1.6,7);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+document.getElementById('canvas').appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff,.95));
+const light = new THREE.PointLight(0xffffff,30); light.position.set(0,3.4,0); scene.add(light);
+
+const mat = c => new THREE.MeshStandardMaterial({color:c});
+function box(w,h,d,c,x,y,z){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));
+  m.position.set(x,y,z); scene.add(m); return m;
+}
+
+// Lantai, karpet, dinding, plafon
+box(7,.1,34,0xd9a066,0,-.05,-8);
+box(2.2,.04,34,0x3aa7e8,0,.02,-8); // karpet biru
+box(.2,3.8,34,0xa9dcff,-3.5,1.9,-8);
+box(.2,3.8,34,0xa9dcff, 3.5,1.9,-8);
+box(7,.2,34,0xeaf7ff,0,3.8,-8);
+box(7,3.8,.2,0x9fd4ff,0,1.9,-25);
+
+// Lampu plafon
+for(let z=5; z>-24; z-=5){
+  const lamp=box(2.6,.08,1.6,0xffffff,0,3.68,z);
+  lamp.material=new THREE.MeshBasicMaterial({color:0xffffff});
+}
+
+// Foto di dinding
+const loader=new THREE.TextureLoader();
+const clickable=[];
+memories.forEach((m,i)=>{
+  const side=i%2?1:-1;
+  const z=3-Math.floor(i/2)*6;
+  const frame=box(.12,1.7,1.35,0xffffff,side*3.32,1.9,z);
+  const tex=loader.load(m.src);
+  tex.colorSpace=THREE.SRGBColorSpace;
+  const photo=new THREE.Mesh(
+    new THREE.PlaneGeometry(1.15,1.45),
+    new THREE.MeshBasicMaterial({map:tex})
+  );
+  photo.position.set(side*3.24,1.9,z);
+  photo.rotation.y=side>0?-Math.PI/2:Math.PI/2;
+  photo.userData=m;
+  scene.add(photo); clickable.push(photo);
+
+  // tiang pembatas
+  box(.08,.8,.08,0x2f8fc7,side*2.5,.4,z-.8);
+  box(.08,.8,.08,0x2f8fc7,side*2.5,.4,z+.8);
+});
+
+// Kotak hadiah di ujung
+const gift=new THREE.Group();
+const g1=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),mat(0x2f9be8));
+const g2=new THREE.Mesh(new THREE.BoxGeometry(1.08,.25,1.08),mat(0x7ccfff)); g2.position.y=.55;
+const ribbon=new THREE.Mesh(new THREE.BoxGeometry(.22,1.28,1.1),mat(0xffffff));
+gift.add(g1,g2,ribbon); gift.position.set(0,1.15,-22.5); scene.add(gift);
+box(1.2,1,1.2,0xffffff,0,.5,-22.5);
+g1.userData={gift:true}; clickable.push(g1);
+
+// Kontrol lihat + jalan
+let yaw=0,pitch=0,move={x:0,y:0},drag=null;
+addEventListener('pointerdown',e=>{
+  if(e.clientX>innerWidth/2) drag={x:e.clientX,y:e.clientY};
+});
+addEventListener('pointermove',e=>{
+  if(!drag)return;
+  yaw-=(e.clientX-drag.x)*.005;
+  pitch=Math.max(-.6,Math.min(.6,pitch-(e.clientY-drag.y)*.005));
+  drag={x:e.clientX,y:e.clientY};
+});
+addEventListener('pointerup',()=>drag=null);
+
+const joy=document.getElementById('joy'), stick=document.getElementById('stick');
+let joyId=null;
+joy.addEventListener('pointerdown',e=>joyId=e.pointerId);
+addEventListener('pointermove',e=>{
+  if(e.pointerId!==joyId)return;
+  const r=joy.getBoundingClientRect();
+  let dx=e.clientX-(r.left+55), dy=e.clientY-(r.top+55);
+  const len=Math.min(35,Math.hypot(dx,dy)), a=Math.atan2(dy,dx);
+  dx=Math.cos(a)*len; dy=Math.sin(a)*len;
+  stick.style.transform=`translate(${dx}px,${dy}px)`;
+  move={x:dx/35,y:dy/35};
+});
+addEventListener('pointerup',e=>{
+  if(e.pointerId===joyId){joyId=null;move={x:0,y:0};stick.style.transform='';}
+});
+
+const keys={};
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+// Klik foto / hadiah
+const ray=new THREE.Raycaster();
+addEventListener('click',e=>{
+  if(e.target.closest('button,#caption,#letter'))return;
+  ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),camera);
+  const hit=ray.intersectObjects(clickable)[0];
+  if(!hit)return;
+  if(hit.object.userData.gift){
+    document.getElementById('letter').style.display='grid';
+  }else{
+    capTitle.textContent=hit.object.userData.title;
+    capText.textContent=hit.object.userData.text;
+    caption.style.display='block';
+  }
+});
+
+// Musik
+const audio=document.getElementById('audio');
+document.body.addEventListener('pointerdown',()=>audio.play().catch(()=>{}),{once:true});
+music.onclick=()=>{
+  if(audio.paused){audio.play();music.textContent='♪ Musik: nyala';}
+  else{audio.pause();music.textContent='♪ Musik: mati';}
+};
+
+function animate(){
+  requestAnimationFrame(animate);
+  let f=-move.y+(keys.w?1:0)-(keys.s?1:0);
+  let s=move.x+(keys.d?1:0)-(keys.a?1:0);
+  camera.position.x=Math.max(-2.4,Math.min(2.4,camera.position.x+(Math.sin(yaw)*-f+Math.cos(yaw)*s)*.045));
+  camera.position.z=Math.max(-21,Math.min(7.5,camera.position.z+(Math.cos(yaw)*-f-Math.sin(yaw)*s)*.045));
+  camera.rotation.order='YXZ';
+  camera.rotation.y=yaw; camera.rotation.x=pitch;
+  gift.rotation.y+=.008;
+  gift.position.y=1.15+Math.sin(Date.now()*.002)*.06;
+  renderer.render(scene,camera);
+}
+animate();
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
