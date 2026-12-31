@@ -6,144 +6,34 @@
 <title>Museum Kecil Buat Kamu</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#7fc9f2;touch-action:none}
-#scene{position:fixed;inset:0;perspective:620px;perspective-origin:50% 42%;overflow:hidden;
- background:linear-gradient(#eaf7ff,#a9dcff)}
-#world{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-#glow{position:fixed;inset:0;pointer-events:none;z-index:4;
- background:radial-gradient(circle at 50% 40%,transparent 45%,rgba(30,90,140,.22))}
-
-.wall{position:absolute;top:-270px;width:3800px;height:540px;background-color:#9fd8fb;
- background-image:
-  radial-gradient(circle,rgba(255,255,255,.35) 1.5px,transparent 2px),
-  linear-gradient(transparent 0 330px,#ffffff 330px 340px,#eef6fb 340px 540px),
-  repeating-linear-gradient(90deg,transparent 0 26px,rgba(170,195,212,.9) 26px 30px,transparent 30px 210px,rgba(170,195,212,.9) 210px 214px),
-  linear-gradient(transparent 0 368px,rgba(170,195,212,.9) 368px 372px,transparent 372px 492px,rgba(170,195,212,.9) 492px 496px,transparent 496px);
- background-size:90px 90px,100% 100%,425px 100%,100% 100%}
-
-#floor{position:absolute;left:-340px;top:0;width:680px;height:3800px;transform-origin:top center;
- background:
-  linear-gradient(90deg,rgba(255,255,255,.28),transparent 30%,transparent 70%,rgba(255,255,255,.22)),
-  repeating-linear-gradient(90deg,rgba(100,55,20,.35) 0 2px,transparent 2px 85px),
-  repeating-linear-gradient(45deg,#d99a58 0 42px,#c98544 42px 84px),
-  repeating-linear-gradient(-45deg,rgba(255,220,170,.25) 0 42px,transparent 42px 84px)}
-
-#carpet{position:absolute;left:-118px;top:0;width:236px;height:3800px;transform-origin:top center;
- background-color:#1f9be8;
- background-image:
-  radial-gradient(ellipse 22px 13px at 30% 20%,rgba(255,255,255,.85) 98%,transparent),
-  radial-gradient(ellipse 16px 10px at 72% 62%,rgba(190,235,255,.9) 98%,transparent),
-  radial-gradient(ellipse 12px 8px at 45% 88%,rgba(255,255,255,.7) 98%,transparent),
-  linear-gradient(90deg,#f5d98b 0 5px,#ffffff 5px 9px,transparent 9px calc(100% - 9px),#ffffff calc(100% - 9px) calc(100% - 5px),#f5d98b calc(100% - 5px));
- background-size:150px 230px,130px 190px,110px 170px,100% 100%}
-
-#ceiling{position:absolute;left:-340px;top:0;width:680px;height:3800px;transform-origin:top center;
- background:#f3e9dc;
- background-image:repeating-linear-gradient(#e2d2bd 0 26px,#f7efe2 26px 30px,transparent 30px 760px)}
-.lamp{position:absolute;left:50%;width:390px;height:430px;transform:translateX(-50%);
- background:#fffdf2;border:10px solid #d9a84e;outline:14px solid #f7efe2;
- box-shadow:0 0 80px 30px rgba(255,246,200,.9);
- background-image:linear-gradient(#e8cf8f 4px,transparent 4px),linear-gradient(90deg,#e8cf8f 4px,transparent 4px);
- background-size:65px 62px}
-
-.photo{position:absolute;left:-105px;top:-190px;width:210px;height:272px;background:#fff8ec;
- padding:13px;border:9px solid #d9a84e;box-shadow:0 10px 30px rgba(30,90,140,.3);cursor:pointer}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;background:#cfeeff}
-.photo::before{content:"";position:absolute;left:50%;top:-46px;width:13px;height:38px;
- transform:translateX(-50%);background:#fff6c9;border-radius:99px;
- box-shadow:0 18px 42px 18px rgba(255,246,201,.95)}
-.photo::after{content:"♡";position:absolute;right:-52px;top:105px;font-size:34px;color:rgba(255,255,255,.75);
- text-shadow:0 0 14px #fff}
-
-.rope{position:absolute;left:-150px;top:132px;width:300px;height:46px;
- border-bottom:7px solid #1f9be8;border-radius:50%}
-.post{position:absolute;left:-5px;top:116px;width:10px;height:154px;border-radius:99px;
- background:linear-gradient(90deg,#9a742f,#f0d48a,#9a742f)}
-.post::before{content:"";position:absolute;left:50%;top:-17px;width:21px;height:21px;
- transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,#c9973f)}
-.post::after{content:"";position:absolute;left:50%;bottom:-5px;width:42px;height:11px;
- transform:translateX(-50%);border-radius:50%;background:#c9973f}
-
-.table{position:absolute;left:-58px;top:128px;width:116px;height:142px;text-align:center;
- background:linear-gradient(#ffffff,#e8f3fa);border-top:9px solid #fff;
- box-shadow:inset 0 -18px rgba(170,205,230,.45)}
-.table .flowers{font-size:34px;margin-top:-52px;line-height:1}
-.table .vase{font-size:30px;line-height:.75}
-
-#end{position:absolute;left:-340px;top:-270px;width:680px;height:540px;background:#9fd8fb;
- background-image:linear-gradient(transparent 0 330px,#fff 330px 340px,#eef6fb 340px)}
-#door{position:absolute;left:50%;top:92px;width:230px;height:378px;transform:translateX(-50%);
- background:linear-gradient(#ffffff,#eaf7ff);border:8px solid #fff;box-shadow:0 0 0 3px #d9eaf5}
-#arch{position:absolute;left:50%;top:52px;width:310px;height:430px;transform:translateX(-50%);
- border:30px dotted #ffffff;border-bottom:0;border-radius:190px 190px 0 0;filter:drop-shadow(0 0 10px #7ccfff)}
-#arch b{position:absolute;left:50%;top:-42px;transform:translateX(-50%);white-space:nowrap;
- color:#fff;font-size:21px;text-shadow:0 0 14px #35a6e8}
-.tree{position:absolute;bottom:58px;font-size:74px}
-#pedestal{position:absolute;left:50%;bottom:0;width:150px;height:150px;transform:translateX(-50%);
- background:linear-gradient(135deg,#fff,#dfe9ef 45%,#fff 60%,#cfdde8);
- clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
-#gift{position:absolute;left:50%;bottom:148px;width:104px;height:104px;transform:translateX(-50%);
- background:linear-gradient(90deg,#1f9be8 42%,#f5d98b 42% 58%,#1f9be8 58%);cursor:pointer;
- box-shadow:0 14px 28px rgba(30,90,140,.35)}
-#gift::before{content:"";position:absolute;left:-7px;right:-7px;top:-24px;height:28px;
- background:linear-gradient(90deg,#35b6ff 42%,#f5d98b 42% 58%,#35b6ff 58%)}
-#gift::after{content:"🎀";position:absolute;left:50%;top:-58px;transform:translateX(-50%);font-size:38px}
-.candles{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:25px;letter-spacing:26px}
-
-/* UI pakai vw biar gede di programmer-lab */
+html,body{height:100%;overflow:hidden;background:#9fd8fb;touch-action:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ui{position:fixed;z-index:20}
 #back{top:4vw;left:4vw;width:11vw;height:11vw;border-radius:50%;border:0;background:#fff;font-size:5vw}
-#music{top:4vw;right:4vw;background:rgba(35,35,35,.72);color:#fff;border:0;
- padding:2.6vw 4vw;border-radius:999px;font-size:3.6vw}
-#peta{top:15vw;right:4vw;background:rgba(35,35,35,.72);color:#fff;border:0;
- padding:2.4vw 4vw;border-radius:999px;font-size:3.6vw}
-#info{right:4vw;top:42%;width:13vw;height:13vw;border-radius:50%;border:0;background:#fff;
- color:#c9973f;font-size:6vw;font-family:Georgia,serif;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-#hint{bottom:4.5vw;left:50%;transform:translateX(-50%);background:rgba(25,25,25,.78);color:#fff;
- padding:2.6vw 4.5vw;border-radius:999px;font-size:3.6vw;white-space:nowrap;pointer-events:none}
-#joy{left:4.5vw;bottom:17vw;width:33vw;height:33vw;border-radius:50%;
- background:rgba(60,40,20,.22);border:1.5px solid rgba(255,255,255,.75);touch-action:none}
-#stick{position:absolute;left:11vw;top:11vw;width:11vw;height:11vw;border-radius:50%;
- background:#fff;pointer-events:none;will-change:transform}
-#caption{left:3vw;right:3vw;bottom:3.5vw;background:rgba(18,16,14,.94);color:#fff;
- border-radius:5vw;padding:5vw;display:none;z-index:30}
+#music{top:4vw;right:4vw;background:rgba(35,35,35,.72);color:#fff;border:0;padding:2.6vw 4vw;border-radius:999px;font-size:3.6vw}
+#peta{top:15vw;right:4vw;background:rgba(35,35,35,.72);color:#fff;border:0;padding:2.4vw 4vw;border-radius:999px;font-size:3.6vw}
+#info{right:4vw;top:42%;width:13vw;height:13vw;border-radius:50%;border:0;background:#fff;color:#c9973f;font-size:6vw;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#hint{bottom:4.5vw;left:50%;transform:translateX(-50%);background:rgba(25,25,25,.78);color:#fff;padding:2.6vw 4.5vw;border-radius:999px;font-size:3.6vw;white-space:nowrap;pointer-events:none}
+#joy{left:4.5vw;bottom:17vw;width:33vw;height:33vw;border-radius:50%;background:rgba(60,40,20,.22);border:1.5px solid rgba(255,255,255,.75);touch-action:none}
+#stick{position:absolute;left:11vw;top:11vw;width:11vw;height:11vw;border-radius:50%;background:#fff;pointer-events:none;will-change:transform}
+#caption{left:3vw;right:3vw;bottom:3.5vw;background:rgba(18,16,14,.94);color:#fff;border-radius:5vw;padding:5vw;display:none;z-index:30}
 #caption h2{color:#f0d48a;font-size:6.4vw;margin-bottom:2vw}
 #caption p{font-size:4.2vw;line-height:1.45}
 #caption button{float:right;background:none;border:0;color:#aaa;font-size:6vw}
-
-#immersive{position:fixed;inset:0;z-index:40;display:none;overflow:hidden;color:#fff;
- background:radial-gradient(circle at 50% 45%,#7ccfff,#315f9e 55%,#1d3560)}
+#immersive{position:fixed;inset:0;z-index:40;display:none;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 45%,#7ccfff,#315f9e 55%,#1d3560)}
 #immersive h1{position:absolute;top:16vw;left:0;right:0;text-align:center;font-weight:normal;font-size:8vw}
-#collage{position:absolute;left:-10%;right:-10%;top:24%;display:grid;grid-template-columns:repeat(6,1fr);
- gap:10px;transform:perspective(600px) rotateX(4deg);animation:slide 18s linear infinite alternate}
+#collage{position:absolute;left:-10%;right:-10%;top:24%;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;animation:slide 18s linear infinite alternate}
 #collage img{width:100%;aspect-ratio:.78;object-fit:cover;border:5px solid #fff;background:#cfeeff}
-@keyframes slide{to{transform:perspective(600px) rotateX(4deg) translateX(-7%)}}
-#immersive .bab{position:absolute;top:47%;left:0;right:0;text-align:center;font-size:8.5vw;
- text-shadow:0 3px 18px rgba(0,0,0,.5)}
+@keyframes slide{to{transform:translateX(-7%)}}
+#immersive .bab{position:absolute;top:47%;left:0;right:0;text-align:center;font-size:8.5vw;text-shadow:0 3px 18px rgba(0,0,0,.5)}
 #immersive .bab small{display:block;font-size:3.6vw;letter-spacing:5px}
-#stand{position:absolute;left:50%;bottom:30vw;transform:translateX(-50%);border:0;color:#fff;
- background:linear-gradient(90deg,#f7c873,#7ccfff);padding:3.6vw 11vw;border-radius:999px;font-size:4.4vw}
-#player{position:absolute;left:3vw;right:3vw;bottom:3.5vw;background:rgba(15,15,18,.94);
- border-radius:5vw;padding:4vw 5vw;display:flex;justify-content:space-between;align-items:center;font-size:5vw}
-#player b{color:#f0d48a;font-size:5vw}#player span{display:block;color:#ccc;font-size:3.4vw;margin-top:1vw}
+#stand{position:absolute;left:50%;bottom:30vw;transform:translateX(-50%);border:0;color:#fff;background:linear-gradient(90deg,#f7c873,#7ccfff);padding:3.6vw 11vw;border-radius:999px;font-size:4.4vw}
+#player{position:absolute;left:3vw;right:3vw;bottom:3.5vw;background:rgba(15,15,18,.94);border-radius:5vw;padding:4vw 5vw;display:flex;justify-content:space-between;align-items:center;font-size:5vw}
+#player b{color:#f0d48a}#player span{display:block;color:#ccc;font-size:3.4vw}
 </style>
 </head>
 <body>
-
-<div id="scene"><div id="world">
-  <div id="floor"></div><div id="carpet"></div><div id="ceiling"></div>
-  <div class="wall" id="leftWall"></div>
-  <div class="wall" id="rightWall"></div>
-  <div id="end">
-    <div id="door"></div>
-    <div id="arch"><b>Cerita Dia</b></div>
-    <div class="tree" style="left:52px">🌲</div>
-    <div class="tree" style="right:52px">🌲</div>
-    <div id="pedestal"></div><div id="gift"></div>
-    <div class="candles">🕯️🕯️&nbsp;&nbsp;&nbsp;&nbsp;🕯️🕯️</div>
-  </div>
-</div></div>
-<div id="glow"></div>
+<canvas id="cv"></canvas>
 
 <button id="back" class="ui">←</button>
 <button id="music" class="ui">♪ Musik: nyala</button>
@@ -154,13 +44,11 @@ html,body{height:100%;overflow:hidden;background:#7fc9f2;touch-action:none}
 <div id="caption" class="ui"><button id="closeCap">×</button><h2 id="capTitle"></h2><p id="capText"></p></div>
 
 <div id="immersive">
-  <h1>Ruang Imersif</h1>
-  <div id="collage"></div>
+  <h1>Ruang Imersif</h1><div id="collage"></div>
   <div class="bab"><small>BAB 1</small>Kenangan dia waktu kecil</div>
   <button id="stand">Berdiri</button>
-  <div id="player"><div><b>Kenangan dia</b><span>Bab 1 dari 1</span></div><div>⏮&nbsp;&nbsp;⏸&nbsp;&nbsp;⏭</div></div>
+  <div id="player"><div><b>Kenangan dia</b><span>Bab 1 dari 1</span></div><div>⏮ ⏸ ⏭</div></div>
 </div>
-
 <audio id="audio" loop src="musik.mp3"></audio>
 
 <script>
@@ -172,68 +60,252 @@ const memories=[
 {src:'foto5.jpg',title:'Udah mulai gede',text:'Mulai kelihatan versi dia yang sekarang.'},
 {src:'foto6.jpg',title:'Kenangan terakhir',text:'Kecilnya selesai, tapi ceritanya lanjut terus.'}
 ];
-
-const world=document.getElementById('world');
-const DEPTH=3600,HALF=340;
-
-leftWall.style.transform=`translateX(${-HALF}px) rotateY(90deg) translateX(${-DEPTH}px)`;
-rightWall.style.transform=`translateX(${HALF}px) rotateY(-90deg)`;
-floor.style.transform=`translateY(270px) rotateX(90deg)`;
-carpet.style.transform=`translateY(268px) rotateX(90deg)`;
-ceiling.style.transform=`translateY(-270px) rotateX(-90deg)`;
-end.style.transform=`translateZ(${-DEPTH}px)`;
-
-for(let i=0;i<5;i++){
-  const l=document.createElement('div');
-  l.className='lamp';l.style.top=(90+i*760)+'px';
-  ceiling.appendChild(l);
-}
-
-function add(cls,html,x,z,ry){
-  const el=document.createElement('div');
-  el.className=cls;el.innerHTML=html||'';
-  el.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg)`;
-  world.appendChild(el);return el;
-}
-
-memories.forEach((m,i)=>{
-  const side=i%2?1:-1;
-  const z=-560-Math.floor(i/2)*900;
-
-  const p=add('photo',`<img src="${m.src}" alt="">`,side*(HALF-5),z,-side*90);
-  p.onclick=()=>{
-    capTitle.textContent=m.title;
-    capText.textContent=m.text;
-    caption.style.display='block';
-    hint.style.display='none';
-  };
-
-  add('rope','',side*(HALF-88),z,-side*90);
-  add('post','',side*(HALF-88),z-150,-side*90);
-  add('post','',side*(HALF-88),z+150,-side*90);
-  add('table','<div class="flowers">🩵🤍</div><div class="vase">🏺</div>',
-      side*(HALF-58),z+360,-side*90);
+memories.forEach(m=>{m.img=new Image();m.img.src=m.src;});
+for(let r=0;r<3;r++)memories.forEach(m=>{
+  const i=document.createElement('img');i.src=m.src;collage.appendChild(i);
 });
 
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W,H,DPR;
+function resize(){
+  DPR=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+resize();addEventListener('resize',resize);
+
+// Ukuran lorong kayak screenshot: lebar, plafon tinggi, lantai rendah
+const HW=3.1, TOP=-2.15, BOT=1.75, END=34;
+let pos=0,targetPos=0,yaw=0,targetYaw=0,pitch=0,targetPitch=0;
+let moveX=0,moveY=0,hitPhotos=[],giftHit=null;
+
+function P(x,y,z){
+  const zz=Math.max(z-pos,.35);
+  const f=H*.92;
+  return {
+    x:W/2+(x-yaw*2.2)*f/zz,
+    y:H*.52+(y-pitch*1.4)*f/zz,
+    s:f/zz,z:zz
+  };
+}
+function poly(points,fill){
+  ctx.beginPath();
+  points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+}
+function quad(x1,y1,z1,x2,y2,z2,x3,y3,z3,x4,y4,z4,fill){
+  poly([P(x1,y1,z1),P(x2,y2,z2),P(x3,y3,z3),P(x4,y4,z4)],fill);
+}
+function line(a,b,color,width){
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+}
+
+// Gambar foto di dinding dengan perspektif (dipotong strip)
+function wallPhoto(img,side,z1,z2){
+  if(!img.complete||!img.naturalWidth)return;
+  const x=side*HW,y1=-1.25,y2=.55,steps=24;
+  for(let i=0;i<steps;i++){
+    const t1=i/steps,t2=(i+1)/steps;
+    const za=z1+(z2-z1)*t1,zb=z1+(z2-z1)*t2;
+    const a=P(x,y1,za),b=P(x,y1,zb),c=P(x,y2,zb),d=P(x,y2,za);
+    ctx.save();
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);
+    ctx.closePath();ctx.clip();
+    const sx=side<0?img.naturalWidth*t1:img.naturalWidth*(1-t2);
+    const sw=img.naturalWidth/steps;
+    const left=Math.min(a.x,b.x)-2,right=Math.max(a.x,b.x)+2;
+    const top=Math.min(a.y,b.y),bot=Math.max(c.y,d.y);
+    ctx.drawImage(img,sx,0,sw,img.naturalHeight,left,top,right-left,bot-top);
+    ctx.restore();
+  }
+}
+function frame(side,z1,z2){
+  const x=side*(HW-.01);
+  const a=P(x,-1.38,z1-.12),b=P(x,-1.38,z2+.12),c=P(x,.68,z2+.12),d=P(x,.68,z1-.12);
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
+  ctx.strokeStyle='#d9a84e';ctx.lineWidth=Math.max(3,a.s*.055);ctx.stroke();
+  ctx.strokeStyle='#fff8ec';ctx.lineWidth=Math.max(2,a.s*.03);ctx.stroke();
+  // lampu kecil di atas foto
+  const l1=P(side*(HW-.18),-1.62,z1+.25),l2=P(side*(HW-.18),-1.62,z2-.25);
+  line(l1,l2,'#fff6c9',Math.max(3,l1.s*.05));
+  const g=ctx.createRadialGradient((a.x+b.x)/2,(a.y+d.y)/2,5,(a.x+b.x)/2,(a.y+d.y)/2,Math.abs(b.x-a.x));
+  g.addColorStop(0,'rgba(255,246,201,.28)');g.addColorStop(1,'rgba(255,246,201,0)');
+  ctx.fillStyle=g;ctx.fillRect(Math.min(a.x,b.x)-40,a.y-30,Math.abs(b.x-a.x)+80,Math.abs(d.y-a.y)+60);
+  return {x1:Math.min(a.x,b.x),x2:Math.max(a.x,b.x),y1:Math.min(a.y,b.y),y2:Math.max(c.y,d.y)};
+}
+
+function draw(){
+  hitPhotos=[];giftHit=null;
+  const zN=pos+.4,zF=END;
+
+  // Plafon krem
+  let grad=ctx.createLinearGradient(0,0,0,H*.55);
+  grad.addColorStop(0,'#e8dccb');grad.addColorStop(1,'#f7efe2');
+  quad(-HW,TOP,zN,HW,TOP,zN,HW,TOP,zF,-HW,TOP,zF,grad);
+  // Dinding biru muda
+  grad=ctx.createLinearGradient(0,H*.25,0,H*.75);
+  grad.addColorStop(0,'#8fd2fb');grad.addColorStop(1,'#bfe9ff');
+  quad(-HW,TOP,zN,-HW,BOT,zN,-HW,BOT,zF,-HW,TOP,zF,grad);
+  quad(HW,TOP,zF,HW,BOT,zF,HW,BOT,zN,HW,TOP,zN,grad);
+  // Lantai kayu
+  grad=ctx.createLinearGradient(0,H*.55,0,H);
+  grad.addColorStop(0,'#b97a3e');grad.addColorStop(1,'#e0a35c');
+  quad(-HW,BOT,zF,HW,BOT,zF,HW,BOT,zN,-HW,BOT,zN,grad);
+
+  // Garis papan lantai
+  for(let x=-3;x<=3.01;x+=.75)
+    line(P(x,BOT,zN),P(x,BOT,zF),'rgba(100,55,20,.35)',2);
+  for(let z=Math.ceil(pos);z<END;z+=1.4)
+    line(P(-HW,BOT,z),P(HW,BOT,z),'rgba(100,55,20,.22)',2);
+
+  // Panel putih bawah dinding
+  quad(-HW,.72,zN,-HW,BOT,zN,-HW,BOT,zF,-HW,.72,zF,'#eef6fb');
+  quad(HW,.72,zF,HW,BOT,zF,HW,BOT,zN,HW,.72,zN,'#eef6fb');
+  line(P(-HW,.72,zN),P(-HW,.72,zF),'#ffffff',5);
+  line(P(HW,.72,zN),P(HW,.72,zF),'#ffffff',5);
+  for(let z=2;z<END;z+=3.2){
+    line(P(-HW,.85,z),P(-HW,1.58,z),'rgba(170,195,212,.8)',2);
+    line(P(HW,.85,z),P(HW,1.58,z),'rgba(170,195,212,.8)',2);
+  }
+
+  // Karpet biru sempit + hati
+  quad(-.88,BOT-.01,zF,.88,BOT-.01,zF,.88,BOT-.01,zN,-.88,BOT-.01,zN,'#1f9be8');
+  line(P(-.88,BOT-.02,zN),P(-.88,BOT-.02,zF),'#f5d98b',3);
+  line(P(.88,BOT-.02,zN),P(.88,BOT-.02,zF),'#f5d98b',3);
+  ctx.fillStyle='rgba(255,255,255,.75)';
+  for(let i=0;i<26;i++){
+    const z=2+i*1.25,x=Math.sin(i*7.3)*.48;
+    if(z<pos+.6)continue;
+    const p=P(x,BOT-.03,z);
+    ctx.beginPath();ctx.ellipse(p.x,p.y,p.s*.13,p.s*.055,0,0,Math.PI*2);ctx.fill();
+  }
+
+  // Lampu plafon kotak gede
+  for(let z=4.5;z<END;z+=8){
+    if(z+3.4<pos)continue;
+    const a=P(-1.25,TOP+.01,z),b=P(1.25,TOP+.01,z),c=P(1.25,TOP+.01,z+3.4),d=P(-1.25,TOP+.01,z+3.4);
+    poly([a,b,c,d],'#fffdf2');
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
+    ctx.strokeStyle='#d9a84e';ctx.lineWidth=Math.max(3,a.s*.05);ctx.stroke();
+    for(let i=1;i<6;i++){
+      const x=-1.25+i*(2.5/6);
+      line(P(x,TOP+.02,z),P(x,TOP+.02,z+3.4),'#e8cf8f',2);
+    }
+    for(let i=1;i<5;i++){
+      const zz=z+i*(3.4/5);
+      line(P(-1.25,TOP+.02,zz),P(1.25,TOP+.02,zz),'#e8cf8f',2);
+    }
+    // balok plafon
+    line(P(-HW,TOP+.01,z-.55),P(HW,TOP+.01,z-.55),'rgba(190,160,125,.65)',Math.max(3,a.s*.09));
+  }
+
+  // Dinding ujung + gerbang bunga + hadiah
+  const e1=P(-HW,TOP,END),e2=P(HW,TOP,END),e3=P(HW,BOT,END),e4=P(-HW,BOT,END);
+  poly([e1,e2,e3,e4],'#a9dcff');
+  quad(-HW,.72,END,HW,.72,END,HW,BOT,END,-HW,BOT,END,'#eef6fb');
+  const door1=P(-.85,-1.25,END-.05),door2=P(.85,BOT,END-.05);
+  ctx.fillStyle='#ffffff';ctx.fillRect(door1.x,door1.y,door2.x-door1.x,door2.y-door1.y);
+  const archC=P(0,.15,END-.1),archR=P(1.15,.15,END-.1).x-archC.x;
+  ctx.beginPath();ctx.arc(archC.x,archC.y,archR,Math.PI,0);
+  ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(6,archC.s*.16);
+  ctx.setLineDash([1,Math.max(8,archC.s*.13)]);ctx.lineCap='round';ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#fff';ctx.font=`${Math.max(13,archC.s*.22)}px Georgia`;
+  ctx.textAlign='center';ctx.shadowColor='#35a6e8';ctx.shadowBlur=12;
+  ctx.fillText('Cerita Dia',archC.x,archC.y-archR-14);ctx.shadowBlur=0;
+  // pohon kecil
+  [-1.75,1.75].forEach(x=>{
+    const p=P(x,1.05,END-1.2);
+    ctx.font=`${p.s*.75}px serif`;ctx.fillText('🌲',p.x,p.y);
+  });
+  // alas marmer + kotak hadiah
+  const ped=P(0,BOT,END-2.2),pedTop=P(0,.72,END-2.2);
+  poly([{x:ped.x-ped.s*.42,y:ped.y},{x:ped.x+ped.s*.42,y:ped.y},
+        {x:pedTop.x+pedTop.s*.32,y:pedTop.y},{x:pedTop.x-pedTop.s*.32,y:pedTop.y}],'#eef3f6');
+  const g=P(0,.18,END-2.2),gw=g.s*.58,gh=g.s*.58;
+  ctx.fillStyle='#1f9be8';ctx.fillRect(g.x-gw/2,g.y-gh/2,gw,gh);
+  ctx.fillStyle='#35b6ff';ctx.fillRect(g.x-gw/2-4,g.y-gh/2-gh*.24,gw+8,gh*.26);
+  ctx.fillStyle='#f5d98b';ctx.fillRect(g.x-gw*.09,g.y-gh/2-gh*.24,gw*.18,gh*1.24);
+  ctx.font=`${g.s*.36}px serif`;ctx.fillText('🎀',g.x,g.y-gh/2-gh*.28);
+  giftHit={x1:g.x-gw/2,x2:g.x+gw/2,y1:g.y-gh,y2:g.y+gh/2};
+  ctx.font=`${ped.s*.24}px serif`;
+  ctx.fillText('🕯️  🕯️',ped.x-ped.s*.75,ped.y);
+  ctx.fillText('🕯️  🕯️',ped.x+ped.s*.75,ped.y);
+
+  // Foto, tali, meja — digambar dari jauh ke dekat
+  const items=[];
+  memories.forEach((m,i)=>{
+    const side=i%2?1:-1;
+    const z=4.2+Math.floor(i/2)*8.5;
+    items.push({z:z+2,fn:()=>{
+      if(z+2.6<pos)return;
+      const box=frame(side,z,z+2.6);
+      wallPhoto(m.img,side,z,z+2.6);
+      hitPhotos.push({...box,m});
+    }});
+    items.push({z:z+4.6,fn:()=>{
+      if(z+4.6<pos)return;
+      const p=P(side*2.55,BOT,z+4.6),t=P(side*2.55,.78,z+4.6);
+      ctx.fillStyle='#f4fafd';
+      ctx.fillRect(t.x-t.s*.34,t.y,t.s*.68,p.y-t.y);
+      ctx.font=`${t.s*.42}px serif`;ctx.textAlign='center';
+      ctx.fillText('🩵',t.x,t.y-t.s*.28);
+      ctx.font=`${t.s*.34}px serif`;ctx.fillText('🏺',t.x,t.y);
+    }});
+    items.push({z:z+1.3,fn:()=>{
+      if(z+3<pos)return;
+      const x=side*2.25;
+      const a=P(x,.92,z-.3),b=P(x,.92,z+2.9),mid=P(x,1.12,z+1.3);
+      ctx.beginPath();ctx.moveTo(a.x,a.y);
+      ctx.quadraticCurveTo(mid.x,mid.y,b.x,b.y);
+      ctx.strokeStyle='#1f9be8';ctx.lineWidth=Math.max(3,a.s*.045);ctx.stroke();
+      [z-.3,z+2.9].forEach(zz=>{
+        const top=P(x,.88,zz),bot=P(x,BOT,zz);
+        line(top,bot,'#c9973f',Math.max(3,top.s*.05));
+        ctx.beginPath();ctx.arc(top.x,top.y,Math.max(4,top.s*.075),0,Math.PI*2);
+        ctx.fillStyle='#f0d48a';ctx.fill();
+        ctx.beginPath();ctx.ellipse(bot.x,bot.y,Math.max(7,bot.s*.16),Math.max(3,bot.s*.045),0,0,Math.PI*2);
+        ctx.fillStyle='#c9973f';ctx.fill();
+      });
+    }});
+  });
+  items.sort((a,b)=>b.z-a.z).forEach(it=>it.fn());
+
+  // Kelopak melayang + vignette
+  ctx.fillStyle='rgba(255,255,255,.55)';
+  for(let i=0;i<22;i++){
+    const x=(Math.sin(i*39.7+performance.now()*.00012)*.5+.5)*W;
+    const y=(i*97+performance.now()*.018)%H;
+    ctx.beginPath();ctx.ellipse(x,y,7,4,i,0,Math.PI*2);ctx.fill();
+  }
+  const v=ctx.createRadialGradient(W/2,H/2,H*.32,W/2,H/2,H*.78);
+  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(25,75,115,.24)');
+  ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+
+// Ketuk foto / hadiah
+cv.addEventListener('pointerup',e=>{
+  if(giftHit&&e.clientX>giftHit.x1&&e.clientX<giftHit.x2&&e.clientY>giftHit.y1&&e.clientY<giftHit.y2){
+    immersive.style.display='block';return;
+  }
+  const hit=[...hitPhotos].reverse().find(h=>
+    e.clientX>h.x1&&e.clientX<h.x2&&e.clientY>h.y1&&e.clientY<h.y2);
+  if(hit){
+    capTitle.textContent=hit.m.title;
+    capText.textContent=hit.m.text;
+    caption.style.display='block';hint.style.display='none';
+  }
+});
 closeCap.onclick=()=>{caption.style.display='none';hint.style.display='block';};
-gift.onclick=()=>immersive.style.display='block';
 stand.onclick=()=>immersive.style.display='none';
 back.onclick=()=>{targetPos=0;targetYaw=0;targetPitch=0;};
 peta.onclick=()=>alert('Lorong foto → kotak hadiah → Ruang Imersif');
 info.onclick=()=>alert('Jalan pakai joystick kiri, geser kanan buat lihat-lihat, ketuk foto buat baca ceritanya.');
 
-for(let r=0;r<3;r++) memories.forEach(m=>{
-  const img=document.createElement('img');img.src=m.src;collage.appendChild(img);
-});
-
-let pos=0,targetPos=0,yaw=0,targetYaw=0,pitch=0,targetPitch=0;
-let moveX=0,moveY=0;
-const keys={};
-addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-
-const joy=document.getElementById('joy'),stick=document.getElementById('stick');
+// Joystick
 let joyId=null;
+const joy=document.getElementById('joy'),stick=document.getElementById('stick');
 function setJoy(e){
   const r=joy.getBoundingClientRect();
   let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
@@ -251,42 +323,41 @@ const endJoy=e=>{
 joy.addEventListener('pointerup',endJoy);
 joy.addEventListener('pointercancel',endJoy);
 
+// Geser kanan buat lihat-lihat
 let lookId=null,lastX=0,lastY=0;
 addEventListener('pointerdown',e=>{
-  if(e.clientX>innerWidth*.42 && !e.target.closest('button,#caption,.photo,#gift,#immersive')){
+  if(e.clientX>innerWidth*.42&&!e.target.closest('button,#caption,#immersive')){
     lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;
   }
 });
 addEventListener('pointermove',e=>{
   if(e.pointerId!==lookId)return;
-  targetYaw=Math.max(-55,Math.min(55,targetYaw-(e.clientX-lastX)*.14));
-  targetPitch=Math.max(-20,Math.min(20,targetPitch+(e.clientY-lastY)*.09));
+  targetYaw=Math.max(-.85,Math.min(.85,targetYaw-(e.clientX-lastX)*.0022));
+  targetPitch=Math.max(-.4,Math.min(.4,targetPitch+(e.clientY-lastY)*.0016));
   lastX=e.clientX;lastY=e.clientY;
 });
 addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null;});
 
-let SCALE=1;
-function fit(){
-  SCALE=Math.min(innerWidth/520,innerHeight/980);
-}
-fit();
-addEventListener('resize',fit);
+const keys={};
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 let last=performance.now();
 function animate(now){
   requestAnimationFrame(animate);
   const dt=Math.min((now-last)/1000,.05);last=now;
   let f=-moveY+(keys.w?1:0)-(keys.s?1:0);
-  targetPos=Math.max(0,Math.min(DEPTH-620,targetPos+f*650*dt));
-  if(Math.abs(moveX)>.15)targetYaw=Math.max(-55,Math.min(55,targetYaw-moveX*60*dt));
-  if(targetPos>DEPTH-900)hint.textContent='Ketuk kotak di atas alas untuk membukanya';
-  else if(caption.style.display!=='block')hint.textContent='Kiri: jalan · Kanan: lihat · Ketuk foto';
+  targetPos=Math.max(0,Math.min(END-6.5,targetPos+f*4.6*dt));
+  if(Math.abs(moveX)>.15)
+    targetYaw=Math.max(-.85,Math.min(.85,targetYaw-moveX*.75*dt));
+  hint.textContent=targetPos>END-10
+    ?'Ketuk kotak di atas alas untuk membukanya'
+    :'Kiri: jalan · Kanan: lihat · Ketuk foto';
 
   pos+=(targetPos-pos)*Math.min(1,dt*7);
   yaw+=(targetYaw-yaw)*Math.min(1,dt*8);
   pitch+=(targetPitch-pitch)*Math.min(1,dt*8);
-  world.style.transform=
-    `scale(${SCALE}) rotateX(${pitch}deg) rotateY(${yaw}deg) translateZ(${pos}px)`;
+  draw();
 }
 requestAnimationFrame(animate);
 
