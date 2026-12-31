@@ -6,116 +6,135 @@
 <title>Museum Kecil Buat Kamu</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#8fd2ff;touch-action:none}
-#scene{position:fixed;inset:0;perspective:520px;overflow:hidden;
- background:radial-gradient(circle at 50% 42%,#ffffff 0,#dff4ff 38%,#8fd2ff 100%)}
+html,body{height:100%;overflow:hidden;background:#7fc9f2;touch-action:none}
+#scene{position:fixed;inset:0;perspective:430px;overflow:hidden;
+ background:linear-gradient(#eaf7ff,#a9dcff)}
 #world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-#vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
- background:radial-gradient(transparent 55%,rgba(20,70,110,.28))}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:4;
+ background:radial-gradient(circle at 50% 40%,transparent 45%,rgba(30,90,140,.22))}
 
-/* DINDING: biru muda + panel kotak + panel bawah putih */
-.wall{position:absolute;top:-260px;width:3600px;height:520px;background-color:#a5dbff;
+/* DINDING: atas biru polos, bawah panel putih persis video */
+.wall{position:absolute;top:-270px;width:3800px;height:540px;background-color:#9fd8fb;
  background-image:
-  linear-gradient(#ffffff 0 10px,transparent 10px),
-  linear-gradient(transparent 0 318px,#ffffff 318px 330px,#eaf7ff 330px 500px,#d8b36a 500px 510px,#ffffff 510px),
-  repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.85) 38px 44px,transparent 44px 420px,rgba(255,255,255,.85) 420px 426px),
-  linear-gradient(transparent 0 42px,rgba(255,255,255,.85) 42px 48px,transparent 48px 272px,rgba(255,255,255,.85) 272px 278px,transparent 278px),
-  repeating-linear-gradient(90deg,transparent 0 58px,rgba(160,205,240,.7) 58px 62px,transparent 62px 400px,rgba(160,205,240,.7) 400px 404px),
-  linear-gradient(transparent 0 356px,rgba(160,205,240,.7) 356px 360px,transparent 360px 462px,rgba(160,205,240,.7) 462px 466px,transparent 466px);
- background-size:100% 100%,100% 100%,850px 100%,100% 100%,850px 100%,100% 100%}
+  radial-gradient(circle,rgba(255,255,255,.35) 1.5px,transparent 2px),
+  linear-gradient(transparent 0 330px,#ffffff 330px 340px,#eef6fb 340px 540px),
+  repeating-linear-gradient(90deg,transparent 0 26px,rgba(170,195,212,.9) 26px 30px,transparent 30px 210px,rgba(170,195,212,.9) 210px 214px),
+  linear-gradient(transparent 0 368px,rgba(170,195,212,.9) 368px 372px,transparent 372px 492px,rgba(170,195,212,.9) 492px 496px,transparent 496px);
+ background-size:90px 90px,100% 100%,425px 100%,100% 100%}
 
-/* LANTAI KAYU + KARPET */
-#floor{position:absolute;left:-360px;top:0;width:720px;height:3600px;
+/* LANTAI KAYU MENGKILAP */
+#floor{position:absolute;left:-340px;top:0;width:680px;height:3800px;transform-origin:top center;
  background:
-  repeating-linear-gradient(90deg,rgba(90,50,20,.25) 0 2px,transparent 2px 90px),
-  repeating-linear-gradient(#dba15f 0 56px,#c07f3e 56px 60px);
- transform-origin:top center}
-#carpet{position:absolute;left:-132px;top:0;width:264px;height:3600px;background-color:#2fa8ec;
+  linear-gradient(90deg,rgba(255,255,255,.28),transparent 30%,transparent 70%,rgba(255,255,255,.22)),
+  repeating-linear-gradient(90deg,rgba(100,55,20,.35) 0 2px,transparent 2px 85px),
+  repeating-linear-gradient(45deg,#d99a58 0 42px,#c98544 42px 84px),
+  repeating-linear-gradient(-45deg,rgba(255,220,170,.25) 0 42px,transparent 42px 84px)}
+
+/* KARPET BIRU + HATI KECIL */
+#carpet{position:absolute;left:-118px;top:0;width:236px;height:3800px;transform-origin:top center;
+ background-color:#1f9be8;
  background-image:
-  radial-gradient(circle,rgba(255,255,255,.95) 0 5px,transparent 6px),
-  radial-gradient(circle,rgba(190,235,255,.9) 0 4px,transparent 5px),
-  linear-gradient(90deg,#ffffff 0 9px,#7ccfff 9px 15px,transparent 15px calc(100% - 15px),#7ccfff calc(100% - 15px) calc(100% - 9px),#ffffff calc(100% - 9px));
- background-size:74px 92px,58px 76px,100% 100%;
- background-position:12px 20px,42px 55px,0 0;
- transform-origin:top center;box-shadow:0 0 40px rgba(30,130,200,.45)}
+  radial-gradient(ellipse 22px 13px at 30% 20%,rgba(255,255,255,.85) 98%,transparent),
+  radial-gradient(ellipse 16px 10px at 72% 62%,rgba(190,235,255,.9) 98%,transparent),
+  radial-gradient(ellipse 12px 8px at 45% 88%,rgba(255,255,255,.7) 98%,transparent),
+  linear-gradient(90deg,#f5d98b 0 5px,#ffffff 5px 9px,transparent 9px calc(100% - 9px),#ffffff calc(100% - 9px) calc(100% - 5px),#f5d98b calc(100% - 5px));
+ background-size:150px 230px,130px 190px,110px 170px,100% 100%}
 
-/* PLAFON + LAMPU KOTAK EMAS */
-#ceiling{position:absolute;left:-360px;top:0;width:720px;height:3600px;background:#f7fcff;
- background-image:repeating-linear-gradient(#e3f2fc 0 3px,transparent 3px 280px),
- repeating-linear-gradient(90deg,#e3f2fc 0 3px,transparent 3px 180px);
- transform-origin:top center}
-.lamp{position:absolute;left:50%;width:330px;height:170px;transform:translateX(-50%);
- background:#ffffff;border:9px solid #d8b36a;outline:3px solid #fff3cf;
- box-shadow:0 0 70px 28px rgba(255,250,215,.85);
- background-image:linear-gradient(#e8d9ae 3px,transparent 3px),linear-gradient(90deg,#e8d9ae 3px,transparent 3px);
- background-size:66px 56px}
+/* PLAFON + BALOK + LAMPU KOTAK BESAR */
+#ceiling{position:absolute;left:-340px;top:0;width:680px;height:3800px;transform-origin:top center;
+ background:#f3e9dc;
+ background-image:repeating-linear-gradient(#e2d2bd 0 26px,#f7efe2 26px 30px,transparent 30px 760px)}
+.lamp{position:absolute;left:50%;width:390px;height:430px;transform:translateX(-50%);
+ background:#fffdf2;border:10px solid #d9a84e;outline:14px solid #f7efe2;
+ box-shadow:0 0 80px 30px rgba(255,246,200,.9);
+ background-image:linear-gradient(#e8cf8f 4px,transparent 4px),linear-gradient(90deg,#e8cf8f 4px,transparent 4px);
+ background-size:65px 62px}
 
-/* PILAR */
-.pillar{position:absolute;left:-34px;top:-260px;width:68px;height:520px;
- background:linear-gradient(90deg,#cfeeff,#ffffff 45%,#bfe6ff);
- border-left:4px solid #d8b36a;border-right:4px solid #d8b36a}
-.pillar::before,.pillar::after{content:"";position:absolute;left:-10px;width:88px;height:34px;background:#eaf7ff;border:3px solid #d8b36a}
-.pillar::before{top:0}.pillar::after{bottom:0}
-
-/* FOTO BINGKAI EMAS */
-.photo{position:absolute;left:-122px;top:-205px;width:244px;height:318px;background:#fff;
- padding:14px 14px 34px;border:11px solid #c9973f;outline:4px solid #f0d48a;
- box-shadow:0 18px 45px rgba(20,70,110,.35),0 0 38px rgba(255,246,201,.75);cursor:pointer}
+/* FOTO BINGKAI KAYU TIPIS + LAMPU DI ATASNYA */
+.photo{position:absolute;left:-105px;top:-190px;width:210px;height:272px;background:#fff8ec;
+ padding:13px;border:9px solid #d9a84e;box-shadow:0 10px 30px rgba(30,90,140,.3);cursor:pointer}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;background:#cfeeff}
-.photo::before{content:"";position:absolute;left:50%;top:-42px;width:104px;height:11px;
- transform:translateX(-50%);background:#3b3b3b;border-radius:99px;box-shadow:0 14px 32px 10px rgba(255,246,201,.85)}
-.photo::after{content:attr(data-no);position:absolute;left:50%;bottom:5px;transform:translateX(-50%);
- font-size:13px;letter-spacing:3px;color:#9a742f}
+.photo::before{content:"";position:absolute;left:50%;top:-46px;width:13px;height:38px;
+ transform:translateX(-50%);background:#fff6c9;border-radius:99px;
+ box-shadow:0 18px 42px 18px rgba(255,246,201,.95)}
+.photo::after{content:"♡";position:absolute;right:-52px;top:105px;font-size:34px;color:rgba(255,255,255,.75);
+ text-shadow:0 0 14px #fff}
 
-/* TALI PEMBATAS */
-.rope{position:absolute;left:-105px;top:118px;width:210px;height:54px;
- border-bottom:9px solid #2f9be8;border-radius:50%}
-.post{position:absolute;left:-7px;top:92px;width:14px;height:168px;
- background:linear-gradient(90deg,#9a742f,#f0d48a,#9a742f);border-radius:99px}
-.post::before{content:"";position:absolute;left:50%;top:-24px;width:30px;height:30px;
+/* TALI PEMBATAS RENDAH */
+.rope{position:absolute;left:-150px;top:132px;width:300px;height:46px;
+ border-bottom:7px solid #1f9be8;border-radius:50%}
+.post{position:absolute;left:-5px;top:116px;width:10px;height:154px;border-radius:99px;
+ background:linear-gradient(90deg,#9a742f,#f0d48a,#9a742f)}
+.post::before{content:"";position:absolute;left:50%;top:-17px;width:21px;height:21px;
  transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,#c9973f)}
-.post::after{content:"";position:absolute;left:50%;bottom:-8px;width:54px;height:14px;
+.post::after{content:"";position:absolute;left:50%;bottom:-5px;width:42px;height:11px;
  transform:translateX(-50%);border-radius:50%;background:#c9973f}
 
-/* MEJA BUNGA */
-.table{position:absolute;left:-62px;top:92px;width:124px;height:168px;text-align:center;
- background:linear-gradient(#ffffff,#dff2ff);border:4px solid #cfe9fa;
- box-shadow:inset 0 18px #a9dcff}
-.table .flowers{font-size:54px;line-height:1;margin-top:-58px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
-.table .vase{font-size:38px;line-height:.8}
+/* MEJA PUTIH KECIL + VAS */
+.table{position:absolute;left:-58px;top:128px;width:116px;height:142px;text-align:center;
+ background:linear-gradient(#ffffff,#e8f3fa);border-top:9px solid #fff;
+ box-shadow:inset 0 -18px rgba(170,205,230,.45)}
+.table .flowers{font-size:34px;margin-top:-52px;line-height:1}
+.table .vase{font-size:30px;line-height:.75}
 
-/* UJUNG: GERBANG BUNGA + HADIAH + LILIN */
-#end{position:absolute;left:-360px;top:-260px;width:720px;height:520px;color:#174a6b;
- background:radial-gradient(circle at 50% 38%,#ffffff,#bfe6ff 62%,#8fd2ff);
- display:flex;flex-direction:column;align-items:center;justify-content:center}
-#arch{position:absolute;left:50%;top:24px;width:390px;height:470px;transform:translateX(-50%);
- border:34px dotted #ffffff;border-bottom:0;border-radius:220px 220px 0 0;
- filter:drop-shadow(0 0 12px #7ccfff)}
-#arch2{position:absolute;left:50%;top:52px;width:330px;height:430px;transform:translateX(-50%);
- border:22px dotted #7ccfff;border-bottom:0;border-radius:190px 190px 0 0}
-#end h2{font-size:38px;letter-spacing:2px;z-index:2;text-shadow:0 2px #fff}
-#end p{z-index:2}
-#gift{font-size:118px;cursor:pointer;z-index:2;animation:float 1.6s ease-in-out infinite;
- filter:drop-shadow(0 16px 18px rgba(20,90,140,.35))}
-@keyframes float{50%{transform:translateY(-14px)}}
-.candles{position:absolute;bottom:18px;font-size:30px;letter-spacing:14px;z-index:2}
+/* UJUNG LORONG */
+#end{position:absolute;left:-340px;top:-270px;width:680px;height:540px;background:#9fd8fb;
+ background-image:linear-gradient(transparent 0 330px,#fff 330px 340px,#eef6fb 340px)}
+#door{position:absolute;left:50%;top:92px;width:230px;height:378px;transform:translateX(-50%);
+ background:linear-gradient(#ffffff,#eaf7ff);border:8px solid #fff;box-shadow:0 0 0 3px #d9eaf5}
+#arch{position:absolute;left:50%;top:52px;width:310px;height:430px;transform:translateX(-50%);
+ border:30px dotted #ffffff;border-bottom:0;border-radius:190px 190px 0 0;filter:drop-shadow(0 0 10px #7ccfff)}
+#arch b{position:absolute;left:50%;top:-42px;transform:translateX(-50%);white-space:nowrap;
+ color:#fff;font-size:21px;text-shadow:0 0 14px #35a6e8}
+.tree{position:absolute;bottom:58px;font-size:74px}
+#pedestal{position:absolute;left:50%;bottom:0;width:150px;height:150px;transform:translateX(-50%);
+ background:linear-gradient(135deg,#fff,#dfe9ef 45%,#fff 60%,#cfdde8);
+ clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+#gift{position:absolute;left:50%;bottom:148px;width:104px;height:104px;transform:translateX(-50%);
+ background:linear-gradient(90deg,#1f9be8 42%,#f5d98b 42% 58%,#1f9be8 58%);cursor:pointer;
+ box-shadow:0 14px 28px rgba(30,90,140,.35)}
+#gift::before{content:"";position:absolute;left:-7px;right:-7px;top:-24px;height:28px;
+ background:linear-gradient(90deg,#35b6ff 42%,#f5d98b 42% 58%,#35b6ff 58%)}
+#gift::after{content:"🎀";position:absolute;left:50%;top:-58px;transform:translateX(-50%);font-size:38px}
+.candles{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:25px;letter-spacing:26px}
 
+/* UI PERSIS VIDEO */
 .ui{position:fixed;z-index:20}
-#hint{bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,55,85,.65);color:#fff;
- padding:8px 15px;border-radius:999px;font-size:13px;white-space:nowrap;pointer-events:none}
-#music{top:14px;right:14px;background:rgba(15,55,85,.6);color:#fff;border:0;padding:9px 14px;border-radius:999px}
-#joy{left:20px;bottom:64px;width:116px;height:116px;border-radius:50%;
- background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);touch-action:none}
-#stick{position:absolute;left:38px;top:38px;width:40px;height:40px;border-radius:50%;
- background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;will-change:transform}
-#caption{left:14px;right:14px;bottom:64px;background:rgba(8,35,58,.92);color:#fff;
- border-radius:18px;padding:17px;display:none;z-index:30}
-#caption h2{color:#a8dcff;margin-bottom:5px}
-#caption button{float:right;background:none;border:0;color:#fff;font-size:22px}
-#letter{inset:0;display:none;place-items:center;background:rgba(10,45,75,.5);padding:20px;z-index:30}
-.card{background:#eef8ff;color:#174a6b;max-width:420px;border-radius:24px;padding:28px;text-align:center}
-.card p{line-height:1.7;margin-top:10px}
-.card button{margin-top:18px;background:#45aef2;color:#fff;border:0;padding:12px 22px;border-radius:999px}
+#back{top:16px;left:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:21px}
+#music{top:16px;right:16px;background:rgba(35,35,35,.72);color:#fff;border:0;
+ padding:10px 16px;border-radius:999px;font-size:14px}
+#peta{top:62px;right:16px;background:rgba(35,35,35,.72);color:#fff;border:0;
+ padding:9px 16px;border-radius:999px;font-size:14px}
+#info{right:16px;top:42%;width:52px;height:52px;border-radius:50%;border:0;background:#fff;
+ color:#c9973f;font-size:24px;font-family:Georgia,serif;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#hint{bottom:18px;left:50%;transform:translateX(-50%);background:rgba(25,25,25,.78);color:#fff;
+ padding:10px 18px;border-radius:999px;font-size:14px;white-space:nowrap;pointer-events:none}
+#joy{left:18px;bottom:72px;width:132px;height:132px;border-radius:50%;
+ background:rgba(60,40,20,.22);border:1.5px solid rgba(255,255,255,.75);touch-action:none}
+#stick{position:absolute;left:43px;top:43px;width:46px;height:46px;border-radius:50%;
+ background:#fff;pointer-events:none;will-change:transform}
+#caption{left:12px;right:12px;bottom:14px;background:rgba(18,16,14,.94);color:#fff;
+ border-radius:18px;padding:20px;display:none;z-index:30}
+#caption h2{color:#f0d48a;font-size:25px;margin-bottom:7px}
+#caption p{font-size:16px;line-height:1.45}
+#caption button{float:right;background:none;border:0;color:#aaa;font-size:22px}
+
+/* RUANG IMERSIF */
+#immersive{position:fixed;inset:0;z-index:40;display:none;overflow:hidden;color:#fff;
+ background:radial-gradient(circle at 50% 45%,#7ccfff,#315f9e 55%,#1d3560)}
+#immersive h1{position:absolute;top:64px;left:0;right:0;text-align:center;font-weight:normal}
+#collage{position:absolute;left:-10%;right:-10%;top:24%;display:grid;grid-template-columns:repeat(6,1fr);
+ gap:10px;transform:perspective(600px) rotateX(4deg);animation:slide 18s linear infinite alternate}
+#collage img{width:100%;aspect-ratio:.78;object-fit:cover;border:5px solid #fff;background:#cfeeff}
+@keyframes slide{to{transform:perspective(600px) rotateX(4deg) translateX(-7%)}}
+#immersive .bab{position:absolute;top:47%;left:0;right:0;text-align:center;font-size:34px;
+ text-shadow:0 3px 18px rgba(0,0,0,.5)}
+#immersive .bab small{display:block;font-size:14px;letter-spacing:5px}
+#stand{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);border:0;color:#fff;
+ background:linear-gradient(90deg,#f7c873,#7ccfff);padding:14px 42px;border-radius:999px;font-size:17px}
+#player{position:absolute;left:12px;right:12px;bottom:14px;background:rgba(15,15,18,.94);
+ border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+#player b{color:#f0d48a;font-size:19px}#player span{display:block;color:#ccc;font-size:13px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -125,25 +144,32 @@ html,body{height:100%;overflow:hidden;background:#8fd2ff;touch-action:none}
   <div class="wall" id="leftWall"></div>
   <div class="wall" id="rightWall"></div>
   <div id="end">
-    <div id="arch"></div><div id="arch2"></div>
-    <h2>Cerita Kita</h2>
-    <div id="gift">🎁</div>
-    <p>Ketuk kotak hadiahnya</p>
-    <div class="candles">🕯️🕯️🕯️&nbsp;&nbsp;&nbsp;🕯️🕯️🕯️</div>
+    <div id="door"></div>
+    <div id="arch"><b>Cerita Dia</b></div>
+    <div class="tree" style="left:52px">🌲</div>
+    <div class="tree" style="right:52px">🌲</div>
+    <div id="pedestal"></div><div id="gift"></div>
+    <div class="candles">🕯️🕯️&nbsp;&nbsp;&nbsp;&nbsp;🕯️🕯️</div>
   </div>
 </div></div>
-<div id="vignette"></div>
+<div id="glow"></div>
 
+<button id="back" class="ui">←</button>
 <button id="music" class="ui">♪ Musik: nyala</button>
+<button id="peta" class="ui">Peta</button>
+<button id="info" class="ui">i</button>
 <div id="joy" class="ui"><div id="stick"></div></div>
 <div id="hint" class="ui">Kiri: jalan · Kanan: lihat · Ketuk foto</div>
 <div id="caption" class="ui"><button id="closeCap">×</button><h2 id="capTitle"></h2><p id="capText"></p></div>
-<div id="letter" class="ui"><div class="card">
-<div style="font-size:50px">🎁</div><small>BUAT TEMENKU</small>
-<h1>Makasih udah tumbuh bareng</h1>
-<p>Ini museum kecil isinya kamu versi kecil. Lucu, polos, dan dari dulu udah sekeren sekarang. Semoga kita temenan terus sampai tua ya.</p>
-<button id="closeLetter">Simpan kenangan ♡</button>
-</div></div>
+
+<div id="immersive">
+  <h1>Ruang Imersif</h1>
+  <div id="collage"></div>
+  <div class="bab"><small>BAB 1</small>Kenangan dia waktu kecil</div>
+  <button id="stand">Berdiri</button>
+  <div id="player"><div><b>Kenangan dia</b><span>Bab 1 dari 1</span></div><div>⏮&nbsp;&nbsp;⏸&nbsp;&nbsp;⏭</div></div>
+</div>
+
 <audio id="audio" loop src="musik.mp3"></audio>
 
 <script>
@@ -151,68 +177,66 @@ const memories=[
 {src:'foto1.jpg',title:'Waktu masih kecil banget',text:'Pipi tembem, senyumnya nggak berubah sampai sekarang.'},
 {src:'foto2.jpg',title:'Masa TK / SD',text:'Dulu cita-citanya banyak banget, sekarang satu-satu kejadian.'},
 {src:'foto3.jpg',title:'Foto favorit',text:'Yang ini selalu bikin ketawa kalau dilihat lagi.'},
-{src:'foto4.jpg',title:'Bareng keluarga',text:'Awal semua cerita seru kamu dimulai dari sini.'},
-{src:'foto5.jpg',title:'Udah mulai gede',text:'Mulai kelihatan versi kamu yang sekarang.'},
+{src:'foto4.jpg',title:'Bareng keluarga',text:'Awal semua cerita seru dia dimulai dari sini.'},
+{src:'foto5.jpg',title:'Udah mulai gede',text:'Mulai kelihatan versi dia yang sekarang.'},
 {src:'foto6.jpg',title:'Kenangan terakhir',text:'Kecilnya selesai, tapi ceritanya lanjut terus.'}
 ];
 
 const world=document.getElementById('world');
-const DEPTH=3400, HALF=360;
+const DEPTH=3600,HALF=340;
 
 leftWall.style.transform=`translateX(${-HALF}px) rotateY(90deg) translateX(${-DEPTH}px)`;
 rightWall.style.transform=`translateX(${HALF}px) rotateY(-90deg)`;
-floor.style.transform=`translateY(260px) rotateX(90deg)`;
-carpet.style.transform=`translateY(258px) rotateX(90deg)`;
-ceiling.style.transform=`translateY(-260px) rotateX(-90deg)`;
+floor.style.transform=`translateY(270px) rotateX(90deg)`;
+carpet.style.transform=`translateY(268px) rotateX(90deg)`;
+ceiling.style.transform=`translateY(-270px) rotateX(-90deg)`;
 end.style.transform=`translateZ(${-DEPTH}px)`;
 
-for(let i=0;i<6;i++){
+for(let i=0;i<5;i++){
   const l=document.createElement('div');
-  l.className='lamp'; l.style.top=(110+i*560)+'px';
+  l.className='lamp';l.style.top=(90+i*760)+'px';
   ceiling.appendChild(l);
 }
 
 function add(cls,html,x,z,ry){
   const el=document.createElement('div');
-  el.className=cls; el.innerHTML=html||'';
+  el.className=cls;el.innerHTML=html||'';
   el.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg)`;
-  world.appendChild(el); return el;
-}
-
-// Pilar sepanjang lorong
-for(let i=0;i<4;i++){
-  const z=-90-i*850;
-  add('pillar','',-HALF+6,z,90);
-  add('pillar','', HALF-6,z,-90);
+  world.appendChild(el);return el;
 }
 
 memories.forEach((m,i)=>{
   const side=i%2?1:-1;
-  const z=-500-Math.floor(i/2)*850;
+  const z=-560-Math.floor(i/2)*900;
 
   const p=add('photo',`<img src="${m.src}" alt="">`,side*(HALF-5),z,-side*90);
-  p.dataset.no='· '+(i+1)+' ·';
   p.onclick=()=>{
     capTitle.textContent=m.title;
     capText.textContent=m.text;
     caption.style.display='block';
+    hint.style.display='none';
   };
 
-  // tali + 2 tiang di depan foto
-  add('rope','',side*(HALF-105),z,-side*90);
-  add('post','',side*(HALF-105),z-105,-side*90);
-  add('post','',side*(HALF-105),z+105,-side*90);
-
-  // meja bunga di samping foto
-  add('table','<div class="flowers">🤍🩵</div><div class="vase">🏺</div>',
-      side*(HALF-62),z+330,-side*90);
+  add('rope','',side*(HALF-88),z,-side*90);
+  add('post','',side*(HALF-88),z-150,-side*90);
+  add('post','',side*(HALF-88),z+150,-side*90);
+  add('table','<div class="flowers">🩵🤍</div><div class="vase">🏺</div>',
+      side*(HALF-58),z+360,-side*90);
 });
 
-closeCap.onclick=()=>caption.style.display='none';
-gift.onclick=()=>letter.style.display='grid';
-closeLetter.onclick=()=>letter.style.display='none';
+closeCap.onclick=()=>{caption.style.display='none';hint.style.display='block';};
+gift.onclick=()=>immersive.style.display='block';
+stand.onclick=()=>immersive.style.display='none';
+back.onclick=()=>{targetPos=0;targetYaw=0;targetPitch=0;};
+peta.onclick=()=>alert('Lorong foto → kotak hadiah → Ruang Imersif');
+info.onclick=()=>alert('Jalan pakai joystick kiri, geser kanan buat lihat-lihat, ketuk foto buat baca ceritanya.');
 
-// ===== JOYSTICK: sama persis kayak versi yang udah bener =====
+// Kolase ruang imersif, foto diulang biar penuh kayak video
+for(let r=0;r<3;r++) memories.forEach(m=>{
+  const img=document.createElement('img');img.src=m.src;collage.appendChild(img);
+});
+
+// ===== JOYSTICK: tidak diubah =====
 let pos=0,targetPos=0,yaw=0,targetYaw=0,pitch=0,targetPitch=0;
 let moveX=0,moveY=0;
 const keys={};
@@ -223,11 +247,11 @@ const joy=document.getElementById('joy'),stick=document.getElementById('stick');
 let joyId=null;
 function setJoy(e){
   const r=joy.getBoundingClientRect();
-  let dx=e.clientX-(r.left+58),dy=e.clientY-(r.top+58);
+  let dx=e.clientX-(r.left+66),dy=e.clientY-(r.top+66);
   const d=Math.hypot(dx,dy);
-  if(d>38){dx=dx/d*38;dy=dy/d*38;}
+  if(d>43){dx=dx/d*43;dy=dy/d*43;}
   stick.style.transform=`translate(${dx}px,${dy}px)`;
-  moveX=dx/38;moveY=dy/38;
+  moveX=dx/43;moveY=dy/43;
 }
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);setJoy(e);});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e);});
@@ -240,14 +264,14 @@ joy.addEventListener('pointercancel',endJoy);
 
 let lookId=null,lastX=0,lastY=0;
 addEventListener('pointerdown',e=>{
-  if(e.clientX>innerWidth*.42 && !e.target.closest('button,#caption,#letter,.photo,#gift')){
+  if(e.clientX>innerWidth*.42 && !e.target.closest('button,#caption,.photo,#gift,#immersive')){
     lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;
   }
 });
 addEventListener('pointermove',e=>{
   if(e.pointerId!==lookId)return;
-  targetYaw=Math.max(-42,Math.min(42,targetYaw-(e.clientX-lastX)*.12));
-  targetPitch=Math.max(-16,Math.min(16,targetPitch+(e.clientY-lastY)*.08));
+  targetYaw=Math.max(-55,Math.min(55,targetYaw-(e.clientX-lastX)*.14));
+  targetPitch=Math.max(-20,Math.min(20,targetPitch+(e.clientY-lastY)*.09));
   lastX=e.clientX;lastY=e.clientY;
 });
 addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null;});
@@ -257,8 +281,11 @@ function animate(now){
   requestAnimationFrame(animate);
   const dt=Math.min((now-last)/1000,.05);last=now;
   let f=-moveY+(keys.w?1:0)-(keys.s?1:0);
-  targetPos=Math.max(0,Math.min(DEPTH-650,targetPos+f*620*dt));
-  if(Math.abs(moveX)>.15)targetYaw=Math.max(-42,Math.min(42,targetYaw-moveX*55*dt));
+  targetPos=Math.max(0,Math.min(DEPTH-620,targetPos+f*650*dt));
+  if(Math.abs(moveX)>.15)targetYaw=Math.max(-55,Math.min(55,targetYaw-moveX*60*dt));
+  if(targetPos>DEPTH-900)hint.textContent='Ketuk kotak di atas alas untuk membukanya';
+  else if(caption.style.display!=='block')hint.textContent='Kiri: jalan · Kanan: lihat · Ketuk foto';
+
   pos+=(targetPos-pos)*Math.min(1,dt*7);
   yaw+=(targetYaw-yaw)*Math.min(1,dt*8);
   pitch+=(targetPitch-pitch)*Math.min(1,dt*8);
