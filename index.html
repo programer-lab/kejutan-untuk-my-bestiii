@@ -7,12 +7,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#9fd8fb;touch-action:none}
-#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas{display:block}
 .ui{position:fixed;z-index:20}
 #back{top:4vw;left:4vw;width:11vw;height:11vw;border-radius:50%;border:0;background:#fff;font-size:5vw}
 #music{top:4vw;right:4vw;background:rgba(35,35,35,.72);color:#fff;border:0;padding:2.6vw 4vw;border-radius:999px;font-size:3.6vw}
 #peta{top:15vw;right:4vw;background:rgba(35,35,35,.72);color:#fff;border:0;padding:2.4vw 4vw;border-radius:999px;font-size:3.6vw}
 #info{right:4vw;top:42%;width:13vw;height:13vw;border-radius:50%;border:0;background:#fff;color:#c9973f;font-size:6vw;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#title{top:9vw;left:0;right:0;text-align:center;color:#fff;font-size:5.5vw;text-shadow:0 2px 14px rgba(30,90,140,.6);display:none;pointer-events:none}
 #hint{bottom:4.5vw;left:50%;transform:translateX(-50%);background:rgba(25,25,25,.78);color:#fff;padding:2.6vw 4.5vw;border-radius:999px;font-size:3.6vw;white-space:nowrap;pointer-events:none}
 #joy{left:4.5vw;bottom:17vw;width:33vw;height:33vw;border-radius:50%;background:rgba(60,40,20,.22);border:1.5px solid rgba(255,255,255,.75);touch-action:none}
 #stick{position:absolute;left:11vw;top:11vw;width:11vw;height:11vw;border-radius:50%;background:#fff;pointer-events:none;will-change:transform}
@@ -20,38 +21,30 @@ html,body{height:100%;overflow:hidden;background:#9fd8fb;touch-action:none}
 #caption h2{color:#f0d48a;font-size:6.4vw;margin-bottom:2vw}
 #caption p{font-size:4.2vw;line-height:1.45}
 #caption button{float:right;background:none;border:0;color:#aaa;font-size:6vw}
-#immersive{position:fixed;inset:0;z-index:40;display:none;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 45%,#7ccfff,#315f9e 55%,#1d3560)}
-#immersive h1{position:absolute;top:16vw;left:0;right:0;text-align:center;font-weight:normal;font-size:8vw}
-#collage{position:absolute;left:-10%;right:-10%;top:24%;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;animation:slide 18s linear infinite alternate}
-#collage img{width:100%;aspect-ratio:.78;object-fit:cover;border:5px solid #fff;background:#cfeeff}
-@keyframes slide{to{transform:translateX(-7%)}}
-#immersive .bab{position:absolute;top:47%;left:0;right:0;text-align:center;font-size:8.5vw;text-shadow:0 3px 18px rgba(0,0,0,.5)}
-#immersive .bab small{display:block;font-size:3.6vw;letter-spacing:5px}
-#stand{position:absolute;left:50%;bottom:30vw;transform:translateX(-50%);border:0;color:#fff;background:linear-gradient(90deg,#f7c873,#7ccfff);padding:3.6vw 11vw;border-radius:999px;font-size:4.4vw}
-#player{position:absolute;left:3vw;right:3vw;bottom:3.5vw;background:rgba(15,15,18,.94);border-radius:5vw;padding:4vw 5vw;display:flex;justify-content:space-between;align-items:center;font-size:5vw}
+#sit{left:50%;bottom:30vw;transform:translateX(-50%);border:0;color:#fff;background:linear-gradient(90deg,#f7c873,#7ccfff);padding:3.6vw 11vw;border-radius:999px;font-size:4.4vw;display:none}
+#player{left:3vw;right:3vw;bottom:3.5vw;background:rgba(15,15,18,.94);color:#fff;border-radius:5vw;padding:4vw 5vw;display:none;justify-content:space-between;align-items:center;font-size:5vw}
 #player b{color:#f0d48a}#player span{display:block;color:#ccc;font-size:3.4vw}
 </style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
 </head>
 <body>
-<canvas id="cv"></canvas>
-
 <button id="back" class="ui">←</button>
 <button id="music" class="ui">♪ Musik: nyala</button>
 <button id="peta" class="ui">Peta</button>
 <button id="info" class="ui">i</button>
+<div id="title" class="ui">Ruang Imersif</div>
 <div id="joy" class="ui"><div id="stick"></div></div>
 <div id="hint" class="ui">Kiri: jalan · Kanan: lihat · Ketuk foto</div>
 <div id="caption" class="ui"><button id="closeCap">×</button><h2 id="capTitle"></h2><p id="capText"></p></div>
-
-<div id="immersive">
-  <h1>Ruang Imersif</h1><div id="collage"></div>
-  <div class="bab"><small>BAB 1</small>Kenangan dia waktu kecil</div>
-  <button id="stand">Berdiri</button>
-  <div id="player"><div><b>Kenangan dia</b><span>Bab 1 dari 1</span></div><div>⏮ ⏸ ⏭</div></div>
-</div>
+<button id="sit" class="ui">Duduk</button>
+<div id="player" class="ui"><div><b id="babTitle">Pembukaan</b><span id="babSub">Ruang imersif</span></div><div>⏮ ⏸ ⏭</div></div>
 <audio id="audio" loop src="musik.mp3"></audio>
 
-<script>
+<script type="module">
+import * as THREE from 'three';
+
 const memories=[
 {src:'foto1.jpg',title:'Waktu masih kecil banget',text:'Pipi tembem, senyumnya nggak berubah sampai sekarang.'},
 {src:'foto2.jpg',title:'Masa TK / SD',text:'Dulu cita-citanya banyak banget, sekarang satu-satu kejadian.'},
@@ -60,252 +53,306 @@ const memories=[
 {src:'foto5.jpg',title:'Udah mulai gede',text:'Mulai kelihatan versi dia yang sekarang.'},
 {src:'foto6.jpg',title:'Kenangan terakhir',text:'Kecilnya selesai, tapi ceritanya lanjut terus.'}
 ];
-memories.forEach(m=>{m.img=new Image();m.img.src=m.src;});
-for(let r=0;r<3;r++)memories.forEach(m=>{
-  const i=document.createElement('img');i.src=m.src;collage.appendChild(i);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9fd8fb);
+scene.fog=new THREE.Fog(0xcfeeff,14,42);
+
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,120);
+camera.position.set(0,1.62,7);
+camera.rotation.order='YXZ';
+
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1); // kunci anti lag
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x9fd0f0,1.25));
+const sun=new THREE.DirectionalLight(0xfff2d8,.75);
+sun.position.set(2,6,4);scene.add(sun);
+
+// ===== TEKSTUR DARI KODE (biar kayak nyata) =====
+function makeTex(w,h,draw,rx=1,ry=1){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);
+  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  return t;
+}
+const woodTex=makeTex(512,512,(x,w,h)=>{
+  x.fillStyle='#c98544';x.fillRect(0,0,w,h);
+  const tones=['#d99a58','#c98544','#e0a35c','#bd7a3c'];
+  for(let r=0;r<8;r++)for(let c=0;c<4;c++){
+    x.fillStyle=tones[(r+c)%4];
+    x.fillRect(c*128+(r%2)*64-64,r*64,126,62);
+    x.strokeStyle='rgba(120,65,25,.18)';
+    for(let i=0;i<5;i++){
+      x.beginPath();
+      x.moveTo(c*128,r*64+10+i*12);
+      x.bezierCurveTo(c*128+40,r*64+6+i*12,c*128+80,r*64+16+i*12,c*128+128,r*64+10+i*12);
+      x.stroke();
+    }
+  }
+  x.fillStyle='rgba(255,240,210,.10)';x.fillRect(0,0,w,120);
+},3,16);
+
+const wallTex=makeTex(512,512,(x,w,h)=>{
+  const g=x.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#8fd2fb');g.addColorStop(1,'#b7e6ff');
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle='rgba(255,255,255,.20)';
+  x.font='28px Georgia';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++)
+    x.fillText('+',c*64+(r%2)*32,r*64+36);
+},10,1);
+
+const carpetTex=makeTex(256,512,(x,w,h)=>{
+  x.fillStyle='#1f9be8';x.fillRect(0,0,w,h);
+  x.fillStyle='#f5d98b';x.fillRect(0,0,7,h);x.fillRect(w-7,0,7,h);
+  x.fillStyle='#ffffff';x.fillRect(10,0,4,h);x.fillRect(w-14,0,4,h);
+  for(let i=0;i<34;i++){
+    const px=30+Math.random()*(w-60),py=Math.random()*h,s=6+Math.random()*13;
+    x.fillStyle=i%3?'rgba(255,255,255,.55)':'rgba(190,235,255,.75)';
+    x.beginPath();
+    x.moveTo(px,py+s*.7);
+    x.bezierCurveTo(px-s,py,px-s*.35,py-s,px,py-s*.25);
+    x.bezierCurveTo(px+s*.35,py-s,px+s,py,px,py+s*.7);
+    x.fill();
+  }
+},1,12);
+
+const panelTex=makeTex(512,256,(x,w,h)=>{
+  x.fillStyle='#eef6fb';x.fillRect(0,0,w,h);
+  x.strokeStyle='#b9cfdd';x.lineWidth=5;
+  for(let i=0;i<3;i++)x.strokeRect(22+i*170,28,142,h-56);
+  x.fillStyle='#ffffff';x.fillRect(0,0,w,12);
+},12,1);
+
+const lampTex=makeTex(512,384,(x,w,h)=>{
+  x.fillStyle='#fffdf2';x.fillRect(0,0,w,h);
+  const g=x.createRadialGradient(w/2,h/2,30,w/2,h/2,w/2);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,238,190,.75)');
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle='#e3c078';x.lineWidth=7;
+  for(let i=0;i<=6;i++){x.beginPath();x.moveTo(i*w/6,0);x.lineTo(i*w/6,h);x.stroke();}
+  for(let i=0;i<=4;i++){x.beginPath();x.moveTo(0,i*h/4);x.lineTo(w,i*h/4);x.stroke();}
 });
 
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-let W,H,DPR;
-function resize(){
-  DPR=Math.min(devicePixelRatio||1,2);
-  W=innerWidth;H=innerHeight;
-  cv.width=W*DPR;cv.height=H*DPR;
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-}
-resize();addEventListener('resize',resize);
-
-// Ukuran lorong kayak screenshot: lebar, plafon tinggi, lantai rendah
-const HW=3.1, TOP=-2.15, BOT=1.75, END=34;
-let pos=0,targetPos=0,yaw=0,targetYaw=0,pitch=0,targetPitch=0;
-let moveX=0,moveY=0,hitPhotos=[],giftHit=null;
-
-function P(x,y,z){
-  const zz=Math.max(z-pos,.35);
-  const f=H*.92;
-  return {
-    x:W/2+(x-yaw*2.2)*f/zz,
-    y:H*.52+(y-pitch*1.4)*f/zz,
-    s:f/zz,z:zz
-  };
-}
-function poly(points,fill){
-  ctx.beginPath();
-  points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
-  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
-}
-function quad(x1,y1,z1,x2,y2,z2,x3,y3,z3,x4,y4,z4,fill){
-  poly([P(x1,y1,z1),P(x2,y2,z2),P(x3,y3,z3),P(x4,y4,z4)],fill);
-}
-function line(a,b,color,width){
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
-}
-
-// Gambar foto di dinding dengan perspektif (dipotong strip)
-function wallPhoto(img,side,z1,z2){
-  if(!img.complete||!img.naturalWidth)return;
-  const x=side*HW,y1=-1.25,y2=.55,steps=24;
-  for(let i=0;i<steps;i++){
-    const t1=i/steps,t2=(i+1)/steps;
-    const za=z1+(z2-z1)*t1,zb=z1+(z2-z1)*t2;
-    const a=P(x,y1,za),b=P(x,y1,zb),c=P(x,y2,zb),d=P(x,y2,za);
-    ctx.save();
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);
-    ctx.closePath();ctx.clip();
-    const sx=side<0?img.naturalWidth*t1:img.naturalWidth*(1-t2);
-    const sw=img.naturalWidth/steps;
-    const left=Math.min(a.x,b.x)-2,right=Math.max(a.x,b.x)+2;
-    const top=Math.min(a.y,b.y),bot=Math.max(c.y,d.y);
-    ctx.drawImage(img,sx,0,sw,img.naturalHeight,left,top,right-left,bot-top);
-    ctx.restore();
-  }
-}
-function frame(side,z1,z2){
-  const x=side*(HW-.01);
-  const a=P(x,-1.38,z1-.12),b=P(x,-1.38,z2+.12),c=P(x,.68,z2+.12),d=P(x,.68,z1-.12);
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
-  ctx.strokeStyle='#d9a84e';ctx.lineWidth=Math.max(3,a.s*.055);ctx.stroke();
-  ctx.strokeStyle='#fff8ec';ctx.lineWidth=Math.max(2,a.s*.03);ctx.stroke();
-  // lampu kecil di atas foto
-  const l1=P(side*(HW-.18),-1.62,z1+.25),l2=P(side*(HW-.18),-1.62,z2-.25);
-  line(l1,l2,'#fff6c9',Math.max(3,l1.s*.05));
-  const g=ctx.createRadialGradient((a.x+b.x)/2,(a.y+d.y)/2,5,(a.x+b.x)/2,(a.y+d.y)/2,Math.abs(b.x-a.x));
-  g.addColorStop(0,'rgba(255,246,201,.28)');g.addColorStop(1,'rgba(255,246,201,0)');
-  ctx.fillStyle=g;ctx.fillRect(Math.min(a.x,b.x)-40,a.y-30,Math.abs(b.x-a.x)+80,Math.abs(d.y-a.y)+60);
-  return {x1:Math.min(a.x,b.x),x2:Math.max(a.x,b.x),y1:Math.min(a.y,b.y),y2:Math.max(c.y,d.y)};
-}
-
-function draw(){
-  hitPhotos=[];giftHit=null;
-  const zN=pos+.4,zF=END;
-
-  // Plafon krem
-  let grad=ctx.createLinearGradient(0,0,0,H*.55);
-  grad.addColorStop(0,'#e8dccb');grad.addColorStop(1,'#f7efe2');
-  quad(-HW,TOP,zN,HW,TOP,zN,HW,TOP,zF,-HW,TOP,zF,grad);
-  // Dinding biru muda
-  grad=ctx.createLinearGradient(0,H*.25,0,H*.75);
-  grad.addColorStop(0,'#8fd2fb');grad.addColorStop(1,'#bfe9ff');
-  quad(-HW,TOP,zN,-HW,BOT,zN,-HW,BOT,zF,-HW,TOP,zF,grad);
-  quad(HW,TOP,zF,HW,BOT,zF,HW,BOT,zN,HW,TOP,zN,grad);
-  // Lantai kayu
-  grad=ctx.createLinearGradient(0,H*.55,0,H);
-  grad.addColorStop(0,'#b97a3e');grad.addColorStop(1,'#e0a35c');
-  quad(-HW,BOT,zF,HW,BOT,zF,HW,BOT,zN,-HW,BOT,zN,grad);
-
-  // Garis papan lantai
-  for(let x=-3;x<=3.01;x+=.75)
-    line(P(x,BOT,zN),P(x,BOT,zF),'rgba(100,55,20,.35)',2);
-  for(let z=Math.ceil(pos);z<END;z+=1.4)
-    line(P(-HW,BOT,z),P(HW,BOT,z),'rgba(100,55,20,.22)',2);
-
-  // Panel putih bawah dinding
-  quad(-HW,.72,zN,-HW,BOT,zN,-HW,BOT,zF,-HW,.72,zF,'#eef6fb');
-  quad(HW,.72,zF,HW,BOT,zF,HW,BOT,zN,HW,.72,zN,'#eef6fb');
-  line(P(-HW,.72,zN),P(-HW,.72,zF),'#ffffff',5);
-  line(P(HW,.72,zN),P(HW,.72,zF),'#ffffff',5);
-  for(let z=2;z<END;z+=3.2){
-    line(P(-HW,.85,z),P(-HW,1.58,z),'rgba(170,195,212,.8)',2);
-    line(P(HW,.85,z),P(HW,1.58,z),'rgba(170,195,212,.8)',2);
-  }
-
-  // Karpet biru sempit + hati
-  quad(-.88,BOT-.01,zF,.88,BOT-.01,zF,.88,BOT-.01,zN,-.88,BOT-.01,zN,'#1f9be8');
-  line(P(-.88,BOT-.02,zN),P(-.88,BOT-.02,zF),'#f5d98b',3);
-  line(P(.88,BOT-.02,zN),P(.88,BOT-.02,zF),'#f5d98b',3);
-  ctx.fillStyle='rgba(255,255,255,.75)';
-  for(let i=0;i<26;i++){
-    const z=2+i*1.25,x=Math.sin(i*7.3)*.48;
-    if(z<pos+.6)continue;
-    const p=P(x,BOT-.03,z);
-    ctx.beginPath();ctx.ellipse(p.x,p.y,p.s*.13,p.s*.055,0,0,Math.PI*2);ctx.fill();
-  }
-
-  // Lampu plafon kotak gede
-  for(let z=4.5;z<END;z+=8){
-    if(z+3.4<pos)continue;
-    const a=P(-1.25,TOP+.01,z),b=P(1.25,TOP+.01,z),c=P(1.25,TOP+.01,z+3.4),d=P(-1.25,TOP+.01,z+3.4);
-    poly([a,b,c,d],'#fffdf2');
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
-    ctx.strokeStyle='#d9a84e';ctx.lineWidth=Math.max(3,a.s*.05);ctx.stroke();
-    for(let i=1;i<6;i++){
-      const x=-1.25+i*(2.5/6);
-      line(P(x,TOP+.02,z),P(x,TOP+.02,z+3.4),'#e8cf8f',2);
-    }
-    for(let i=1;i<5;i++){
-      const zz=z+i*(3.4/5);
-      line(P(-1.25,TOP+.02,zz),P(1.25,TOP+.02,zz),'#e8cf8f',2);
-    }
-    // balok plafon
-    line(P(-HW,TOP+.01,z-.55),P(HW,TOP+.01,z-.55),'rgba(190,160,125,.65)',Math.max(3,a.s*.09));
-  }
-
-  // Dinding ujung + gerbang bunga + hadiah
-  const e1=P(-HW,TOP,END),e2=P(HW,TOP,END),e3=P(HW,BOT,END),e4=P(-HW,BOT,END);
-  poly([e1,e2,e3,e4],'#a9dcff');
-  quad(-HW,.72,END,HW,.72,END,HW,BOT,END,-HW,BOT,END,'#eef6fb');
-  const door1=P(-.85,-1.25,END-.05),door2=P(.85,BOT,END-.05);
-  ctx.fillStyle='#ffffff';ctx.fillRect(door1.x,door1.y,door2.x-door1.x,door2.y-door1.y);
-  const archC=P(0,.15,END-.1),archR=P(1.15,.15,END-.1).x-archC.x;
-  ctx.beginPath();ctx.arc(archC.x,archC.y,archR,Math.PI,0);
-  ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(6,archC.s*.16);
-  ctx.setLineDash([1,Math.max(8,archC.s*.13)]);ctx.lineCap='round';ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#fff';ctx.font=`${Math.max(13,archC.s*.22)}px Georgia`;
-  ctx.textAlign='center';ctx.shadowColor='#35a6e8';ctx.shadowBlur=12;
-  ctx.fillText('Cerita Dia',archC.x,archC.y-archR-14);ctx.shadowBlur=0;
-  // pohon kecil
-  [-1.75,1.75].forEach(x=>{
-    const p=P(x,1.05,END-1.2);
-    ctx.font=`${p.s*.75}px serif`;ctx.fillText('🌲',p.x,p.y);
-  });
-  // alas marmer + kotak hadiah
-  const ped=P(0,BOT,END-2.2),pedTop=P(0,.72,END-2.2);
-  poly([{x:ped.x-ped.s*.42,y:ped.y},{x:ped.x+ped.s*.42,y:ped.y},
-        {x:pedTop.x+pedTop.s*.32,y:pedTop.y},{x:pedTop.x-pedTop.s*.32,y:pedTop.y}],'#eef3f6');
-  const g=P(0,.18,END-2.2),gw=g.s*.58,gh=g.s*.58;
-  ctx.fillStyle='#1f9be8';ctx.fillRect(g.x-gw/2,g.y-gh/2,gw,gh);
-  ctx.fillStyle='#35b6ff';ctx.fillRect(g.x-gw/2-4,g.y-gh/2-gh*.24,gw+8,gh*.26);
-  ctx.fillStyle='#f5d98b';ctx.fillRect(g.x-gw*.09,g.y-gh/2-gh*.24,gw*.18,gh*1.24);
-  ctx.font=`${g.s*.36}px serif`;ctx.fillText('🎀',g.x,g.y-gh/2-gh*.28);
-  giftHit={x1:g.x-gw/2,x2:g.x+gw/2,y1:g.y-gh,y2:g.y+gh/2};
-  ctx.font=`${ped.s*.24}px serif`;
-  ctx.fillText('🕯️  🕯️',ped.x-ped.s*.75,ped.y);
-  ctx.fillText('🕯️  🕯️',ped.x+ped.s*.75,ped.y);
-
-  // Foto, tali, meja — digambar dari jauh ke dekat
-  const items=[];
-  memories.forEach((m,i)=>{
-    const side=i%2?1:-1;
-    const z=4.2+Math.floor(i/2)*8.5;
-    items.push({z:z+2,fn:()=>{
-      if(z+2.6<pos)return;
-      const box=frame(side,z,z+2.6);
-      wallPhoto(m.img,side,z,z+2.6);
-      hitPhotos.push({...box,m});
-    }});
-    items.push({z:z+4.6,fn:()=>{
-      if(z+4.6<pos)return;
-      const p=P(side*2.55,BOT,z+4.6),t=P(side*2.55,.78,z+4.6);
-      ctx.fillStyle='#f4fafd';
-      ctx.fillRect(t.x-t.s*.34,t.y,t.s*.68,p.y-t.y);
-      ctx.font=`${t.s*.42}px serif`;ctx.textAlign='center';
-      ctx.fillText('🩵',t.x,t.y-t.s*.28);
-      ctx.font=`${t.s*.34}px serif`;ctx.fillText('🏺',t.x,t.y);
-    }});
-    items.push({z:z+1.3,fn:()=>{
-      if(z+3<pos)return;
-      const x=side*2.25;
-      const a=P(x,.92,z-.3),b=P(x,.92,z+2.9),mid=P(x,1.12,z+1.3);
-      ctx.beginPath();ctx.moveTo(a.x,a.y);
-      ctx.quadraticCurveTo(mid.x,mid.y,b.x,b.y);
-      ctx.strokeStyle='#1f9be8';ctx.lineWidth=Math.max(3,a.s*.045);ctx.stroke();
-      [z-.3,z+2.9].forEach(zz=>{
-        const top=P(x,.88,zz),bot=P(x,BOT,zz);
-        line(top,bot,'#c9973f',Math.max(3,top.s*.05));
-        ctx.beginPath();ctx.arc(top.x,top.y,Math.max(4,top.s*.075),0,Math.PI*2);
-        ctx.fillStyle='#f0d48a';ctx.fill();
-        ctx.beginPath();ctx.ellipse(bot.x,bot.y,Math.max(7,bot.s*.16),Math.max(3,bot.s*.045),0,0,Math.PI*2);
-        ctx.fillStyle='#c9973f';ctx.fill();
-      });
-    }});
-  });
-  items.sort((a,b)=>b.z-a.z).forEach(it=>it.fn());
-
-  // Kelopak melayang + vignette
-  ctx.fillStyle='rgba(255,255,255,.55)';
-  for(let i=0;i<22;i++){
-    const x=(Math.sin(i*39.7+performance.now()*.00012)*.5+.5)*W;
-    const y=(i*97+performance.now()*.018)%H;
-    ctx.beginPath();ctx.ellipse(x,y,7,4,i,0,Math.PI*2);ctx.fill();
-  }
-  const v=ctx.createRadialGradient(W/2,H/2,H*.32,W/2,H/2,H*.78);
-  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(25,75,115,.24)');
-  ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
-}
-
-// Ketuk foto / hadiah
-cv.addEventListener('pointerup',e=>{
-  if(giftHit&&e.clientX>giftHit.x1&&e.clientX<giftHit.x2&&e.clientY>giftHit.y1&&e.clientY<giftHit.y2){
-    immersive.style.display='block';return;
-  }
-  const hit=[...hitPhotos].reverse().find(h=>
-    e.clientX>h.x1&&e.clientX<h.x2&&e.clientY>h.y1&&e.clientY<h.y2);
-  if(hit){
-    capTitle.textContent=hit.m.title;
-    capText.textContent=hit.m.text;
-    caption.style.display='block';hint.style.display='none';
+const marbleTex=makeTex(256,256,(x,w,h)=>{
+  x.fillStyle='#f2f5f7';x.fillRect(0,0,w,h);
+  x.strokeStyle='rgba(150,165,175,.55)';x.lineWidth=2;
+  for(let i=0;i<14;i++){
+    x.beginPath();let px=Math.random()*w,py=0;x.moveTo(px,py);
+    while(py<h){px+=(Math.random()-.5)*42;py+=28;x.lineTo(px,py);}
+    x.stroke();
   }
 });
-closeCap.onclick=()=>{caption.style.display='none';hint.style.display='block';};
-stand.onclick=()=>immersive.style.display='none';
-back.onclick=()=>{targetPos=0;targetYaw=0;targetPitch=0;};
-peta.onclick=()=>alert('Lorong foto → kotak hadiah → Ruang Imersif');
-info.onclick=()=>alert('Jalan pakai joystick kiri, geser kanan buat lihat-lihat, ketuk foto buat baca ceritanya.');
 
-// Joystick
-let joyId=null;
+const M=(c,extra={})=>new THREE.MeshLambertMaterial({color:c,...extra});
+const B=c=>new THREE.MeshBasicMaterial({color:c});
+function box(w,h,d,mat,x,y,z,parent=scene){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);parent.add(m);return m;
+}
+function plane(w,h,mat,x,y,z,rx=0,ry=0,parent=scene){
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
+  m.position.set(x,y,z);m.rotation.set(rx,ry,0);parent.add(m);return m;
+}
+
+// ===== LORONG: lebar 7, tinggi 3.6, panjang 38 =====
+const LEN=38,CZ=-12; // tengah lorong z=-12, dari 7 sampai -31
+plane(7,LEN,new THREE.MeshLambertMaterial({map:woodTex}),0,0,CZ,-Math.PI/2);
+plane(2.15,LEN,new THREE.MeshLambertMaterial({map:carpetTex}),0,.015,CZ,-Math.PI/2);
+plane(7,LEN,M(0xf3e9dc),0,3.6,CZ,Math.PI/2);
+plane(LEN,2.45,new THREE.MeshLambertMaterial({map:wallTex}),-3.5,2.375,CZ,0,Math.PI/2);
+plane(LEN,2.45,new THREE.MeshLambertMaterial({map:wallTex}),3.5,2.375,CZ,0,-Math.PI/2);
+plane(LEN,1.15,new THREE.MeshLambertMaterial({map:panelTex}),-3.48,.575,CZ,0,Math.PI/2);
+plane(LEN,1.15,new THREE.MeshLambertMaterial({map:panelTex}),3.48,.575,CZ,0,-Math.PI/2);
+plane(7,3.6,new THREE.MeshLambertMaterial({map:wallTex}),0,1.8,-31);
+plane(7,1.15,new THREE.MeshLambertMaterial({map:panelTex}),0,.575,-30.98);
+
+// Lampu plafon gede + balok
+for(let z=3.5;z>-30;z-=8){
+  box(3.5,.1,4.6,M(0xd9a84e),0,3.57,z);
+  plane(3.3,4.4,new THREE.MeshBasicMaterial({map:lampTex}),0,3.51,z,Math.PI/2);
+  box(7,.22,.45,M(0xe6d8c4),0,3.48,z-3.1);
+  const glow=new THREE.PointLight(0xfff0c8,7,11,1.8);
+  glow.position.set(0,3.15,z);scene.add(glow);
+}
+
+// ===== FOTO BINGKAI KAYU, 2 SISI =====
+const loader=new THREE.TextureLoader();
+const clickable=[];
+const frameMat=M(0xd9a84e),matMat=M(0xfff8ec);
+
+function addPhoto(mem,side,z){
+  const g=new THREE.Group();
+  g.position.set(side*3.42,1.95,z);
+  g.rotation.y=side>0?-Math.PI/2:Math.PI/2;
+  scene.add(g);
+  box(1.28,1.62,.07,frameMat,0,0,0,g);
+  box(1.12,1.46,.09,matMat,0,0,.005,g);
+  const tex=loader.load(mem.src);
+  tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+  const photo=plane(.96,1.3,new THREE.MeshBasicMaterial({map:tex}),0,0,.06,0,0,g);
+  photo.userData={mem};
+  clickable.push(photo);
+  // lampu tabung di atas foto + cahaya
+  const tube=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.34,10),B(0xfff6c9));
+  tube.position.set(0,1.02,.18);g.add(tube);
+  box(.05,.16,.05,M(0x8a8a8a),0,.92,.08,g);
+  const spot=new THREE.PointLight(0xffeec0,3.2,3.4,2);
+  spot.position.set(0,.95,.55);g.add(spot);
+  // hati neon kecil di dinding
+  const heart=plane(.34,.34,new THREE.MeshBasicMaterial({
+    map:makeTex(128,128,x=>{
+      x.clearRect(0,0,128,128);
+      x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=6;
+      x.shadowColor='#fff';x.shadowBlur=14;
+      x.beginPath();x.moveTo(64,104);
+      x.bezierCurveTo(8,62,28,14,64,42);
+      x.bezierCurveTo(100,14,120,62,64,104);x.stroke();
+    }),transparent:true}),side>0?1.05:-1.05,.1,.03,0,0,g);
+}
+for(let i=0;i<6;i++){
+  const z=2.5-Math.floor(i/2)*8.5;
+  addPhoto(memories[i],i%2?1:-1,z);
+  addPhoto(memories[(i+3)%6],i%2?-1:1,z); // sisi seberang juga ada foto
+}
+
+// Tali pembatas + meja vas
+function ropeAndTable(side,z){
+  const x=side*2.35;
+  const curve=new THREE.QuadraticBezierCurve3(
+    new THREE.Vector3(x,.82,z-1.7),
+    new THREE.Vector3(x,.58,z),
+    new THREE.Vector3(x,.82,z+1.7));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,20,.032,7),M(0x1f9be8)));
+  [-1.7,1.7].forEach(dz=>{
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.85,10),M(0xc9973f));
+    post.position.set(x,.425,z+dz);scene.add(post);
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),M(0xf0d48a));
+    ball.position.set(x,.88,z+dz);scene.add(ball);
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.045,16),M(0xc9973f));
+    base.position.set(x,.025,z+dz);scene.add(base);
+  });
+  // meja putih + vas bunga
+  box(.62,.78,.95,M(0xf4fafd),side*3.05,.39,z+3.1);
+  box(.72,.06,1.05,M(0xffffff),side*3.05,.81,z+3.1);
+  const vase=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,.3,12),M(0xd9b48f));
+  vase.position.set(side*3.05,.99,z+3.1);scene.add(vase);
+  for(let i=0;i<7;i++){
+    const f=new THREE.Mesh(new THREE.SphereGeometry(.085,10,8),
+      M(i%3?0xffffff:0x7ccfff));
+    f.position.set(side*3.05+(Math.random()-.5)*.28,1.24+Math.random()*.16,
+      z+3.1+(Math.random()-.5)*.28);
+    scene.add(f);
+  }
+}
+for(let i=0;i<3;i++){
+  const z=2.5-i*8.5;
+  ropeAndTable(-1,z);ropeAndTable(1,z);
+}
+
+// ===== UJUNG: pintu, gerbang bunga, hadiah, lilin, pohon =====
+box(2.1,3,.12,M(0xffffff),0,1.5,-30.92);
+box(1.85,2.8,.14,M(0xeaf7ff),0,1.4,-30.9);
+const signTex=makeTex(512,96,x=>{
+  x.clearRect(0,0,512,96);
+  x.font='52px Georgia';x.textAlign='center';
+  x.shadowColor='#35a6e8';x.shadowBlur=22;x.fillStyle='#fff';
+  x.fillText('Cerita Dia',256,62);
+});
+plane(1.9,.36,new THREE.MeshBasicMaterial({map:signTex,transparent:true}),0,3.18,-30.82);
+
+for(let i=0;i<=34;i++){
+  const a=Math.PI*i/34;
+  const f=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),
+    M(i%4===0?0x35a6e8:i%2?0xffffff:0xbfe6ff));
+  f.position.set(Math.cos(a)*1.45,1.15+Math.sin(a)*1.95,-30.72);
+  scene.add(f);
+}
+[-2.55,2.55].forEach(x=>{
+  box(.42,.42,.42,M(0x9a5a34),x,.21,-29.7);
+  for(let i=0;i<3;i++)
+    box(.72-i*.16,.42,.72-i*.16,M(0x2e7d4f),x,.72+i*.4,-29.7);
+});
+
+box(1.05,1.05,1.05,new THREE.MeshLambertMaterial({map:marbleTex}),0,.525,-27.6);
+box(1.22,.1,1.22,new THREE.MeshLambertMaterial({map:marbleTex}),0,1.1,-27.6);
+const gift=new THREE.Group();gift.position.set(0,1.62,-27.6);scene.add(gift);
+const giftBox=box(.82,.82,.82,M(0x1f9be8),0,0,0,gift);
+box(.9,.2,.9,M(0x35b6ff),0,.48,0,gift);
+box(.17,1.04,.92,M(0xf5d98b),0,.04,0,gift);
+box(.92,1.04,.17,M(0xf5d98b),0,.04,0,gift);
+giftBox.userData={gift:true};clickable.push(giftBox);
+
+for(let i=0;i<12;i++){
+  const side=i%2?1:-1,z=-25.9-Math.floor(i/2)*.72;
+  const candle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.3,10),M(0xffffff));
+  candle.position.set(side*1.28,.15,z);scene.add(candle);
+  const flame=new THREE.Mesh(new THREE.SphereGeometry(.04,8,8),B(0xffd98a));
+  flame.position.set(side*1.28,.36,z);scene.add(flame);
+  const petal=new THREE.Mesh(new THREE.CircleGeometry(.09,10),B(0xdff4ff));
+  petal.rotation.x=-Math.PI/2;
+  petal.position.set(side*(1+Math.random()*.7),.02,z+.3);scene.add(petal);
+}
+
+// Kelopak melayang
+const petals=new THREE.Group();scene.add(petals);
+for(let i=0;i<70;i++){
+  const p=new THREE.Mesh(new THREE.CircleGeometry(.035,8),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.65,side:THREE.DoubleSide}));
+  p.position.set((Math.random()-.5)*6,.4+Math.random()*2.8,7-Math.random()*37);
+  petals.add(p);
+}
+
+// ===== RUANG IMERSIF (di belakang lorong) =====
+const room=new THREE.Group();room.position.z=-70;scene.add(room);
+plane(16,12,M(0x315f9e),0,3,-6,0,0,room);
+plane(12,12,M(0x3d6cab),-8,3,0,0,Math.PI/2,room);
+plane(12,12,M(0x3d6cab),8,3,0,0,-Math.PI/2,room);
+plane(16,12,M(0x24497c),0,0,0,-Math.PI/2,0,room);
+plane(16,12,M(0x24497c),0,6,0,Math.PI/2,0,room);
+
+const roomText=makeTex(1024,384,x=>{
+  x.clearRect(0,0,1024,384);x.textAlign='center';x.fillStyle='#fff';
+  x.font='30px Georgia';x.fillText('R U A N G   I M E R S I F',512,80);
+  x.font='76px Georgia';x.fillText('Duduklah sebentar',512,185);
+  x.font='italic 32px Georgia';
+  x.fillText('Ceritanya akan mengelilingimu dari segala arah.',512,250);
+  x.strokeStyle='rgba(255,255,255,.65)';x.lineWidth=3;
+  x.beginPath();x.ellipse(512,190,430,145,0,0,Math.PI*2);x.stroke();
+});
+plane(11,4.1,new THREE.MeshBasicMaterial({map:roomText,transparent:true}),0,3.1,-5.94,0,0,room);
+
+// Kolase foto di dinding samping ruang imersif
+for(let side=-1;side<=1;side+=2)
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++){
+    const mem=memories[(r*4+c)%6];
+    const tex=loader.load(mem.src);tex.colorSpace=THREE.SRGBColorSpace;
+    const p=plane(1.55,1.95,new THREE.MeshBasicMaterial({map:tex}),
+      side*7.92,1.35+r*2.15,-4.2+c*2.5,0,side>0?-Math.PI/2:Math.PI/2,room);
+  }
+// Bantal duduk
+[[0,0,0x7ccfff],[-2.6,-1.6,0xf7c873],[2.6,-1.6,0x35a6e8],[-2.6,1.8,0xbfe6ff],[2.6,1.8,0xffffff]]
+.forEach(([x,z,c])=>{
+  const pouf=new THREE.Mesh(new THREE.SphereGeometry(.72,18,12),M(c));
+  pouf.scale.y=.48;pouf.position.set(x,.34,z);room.add(pouf);
+});
+
+// ===== KONTROL =====
+let yaw=0,targetYaw=0,pitch=0,targetPitch=0,moveX=0,moveY=0,inRoom=false;
+const keys={};
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
 const joy=document.getElementById('joy'),stick=document.getElementById('stick');
+let joyId=null;
 function setJoy(e){
   const r=joy.getBoundingClientRect();
   let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
@@ -323,43 +370,108 @@ const endJoy=e=>{
 joy.addEventListener('pointerup',endJoy);
 joy.addEventListener('pointercancel',endJoy);
 
-// Geser kanan buat lihat-lihat
-let lookId=null,lastX=0,lastY=0;
+let lookId=null,lastX=0,lastY=0,lookMoved=0;
 addEventListener('pointerdown',e=>{
-  if(e.clientX>innerWidth*.42&&!e.target.closest('button,#caption,#immersive')){
-    lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;
+  if(e.clientX>innerWidth*.42&&!e.target.closest('button,#caption')){
+    lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;lookMoved=0;
   }
 });
 addEventListener('pointermove',e=>{
   if(e.pointerId!==lookId)return;
-  targetYaw=Math.max(-.85,Math.min(.85,targetYaw-(e.clientX-lastX)*.0022));
-  targetPitch=Math.max(-.4,Math.min(.4,targetPitch+(e.clientY-lastY)*.0016));
+  const dx=e.clientX-lastX,dy=e.clientY-lastY;
+  lookMoved+=Math.abs(dx)+Math.abs(dy);
+  targetYaw-=dx*.0045;
+  targetPitch=Math.max(-.85,Math.min(.85,targetPitch-dy*.0045));
   lastX=e.clientX;lastY=e.clientY;
 });
 addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null;});
 
-const keys={};
-addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+// Ketuk foto / hadiah
+const ray=new THREE.Raycaster();
+addEventListener('pointerup',e=>{
+  if(lookMoved>9||e.target.closest('button,#caption,#joy'))return;
+  ray.setFromCamera(new THREE.Vector2(
+    e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),camera);
+  const hit=ray.intersectObjects(clickable,false)[0];
+  if(!hit)return;
+  if(hit.object.userData.gift){
+    inRoom=true;
+    camera.position.set(0,1.62,-64);
+    targetYaw=0;targetPitch=0;
+    title.style.display='block';
+    sit.style.display='block';
+    player.style.display='flex';
+    hint.style.display='none';
+  }else{
+    capTitle.textContent=hit.object.userData.mem.title;
+    capText.textContent=hit.object.userData.mem.text;
+    caption.style.display='block';hint.style.display='none';
+  }
+});
+closeCap.onclick=()=>{caption.style.display='none';hint.style.display='block';};
+sit.onclick=()=>{
+  const duduk=sit.textContent==='Duduk';
+  sit.textContent=duduk?'Berdiri':'Duduk';
+  camera.position.y=duduk?1.05:1.62;
+  babTitle.textContent=duduk?'Kenangan dia':'Pembukaan';
+  babSub.textContent=duduk?'Bab 1 dari 1':'Ruang imersif';
+};
+back.onclick=()=>{
+  inRoom=false;camera.position.set(0,1.62,7);
+  targetYaw=0;targetPitch=0;
+  title.style.display='none';sit.style.display='none';
+  player.style.display='none';hint.style.display='block';
+};
+peta.onclick=()=>alert('Lorong foto → kotak hadiah → Ruang Imersif');
+info.onclick=()=>alert('Jalan pakai joystick kiri, geser kanan buat lihat-lihat, ketuk foto buat baca ceritanya.');
 
-let last=performance.now();
-function animate(now){
+const clock=new THREE.Clock();
+function animate(){
   requestAnimationFrame(animate);
-  const dt=Math.min((now-last)/1000,.05);last=now;
-  let f=-moveY+(keys.w?1:0)-(keys.s?1:0);
-  targetPos=Math.max(0,Math.min(END-6.5,targetPos+f*4.6*dt));
-  if(Math.abs(moveX)>.15)
-    targetYaw=Math.max(-.85,Math.min(.85,targetYaw-moveX*.75*dt));
-  hint.textContent=targetPos>END-10
-    ?'Ketuk kotak di atas alas untuk membukanya'
-    :'Kiri: jalan · Kanan: lihat · Ketuk foto';
+  const dt=Math.min(clock.getDelta(),.05);
 
-  pos+=(targetPos-pos)*Math.min(1,dt*7);
-  yaw+=(targetYaw-yaw)*Math.min(1,dt*8);
-  pitch+=(targetPitch-pitch)*Math.min(1,dt*8);
-  draw();
+  let f=-moveY+(keys.w?1:0)-(keys.s?1:0);
+  let s=moveX+(keys.d?1:0)-(keys.a?1:0);
+  const len=Math.hypot(f,s);if(len>1){f/=len;s/=len;}
+
+  // jalan sesuai arah hadap, kayak video
+  const speed=3.1;
+  camera.position.x+=(Math.sin(yaw)*-f+Math.cos(yaw)*s)*speed*dt;
+  camera.position.z+=(Math.cos(yaw)*-f-Math.sin(yaw)*s)*speed*dt;
+
+  if(inRoom){
+    camera.position.x=THREE.MathUtils.clamp(camera.position.x,-6.8,6.8);
+    camera.position.z=THREE.MathUtils.clamp(camera.position.z,-74.8,-65.2);
+  }else{
+    camera.position.x=THREE.MathUtils.clamp(camera.position.x,-2.65,2.65);
+    camera.position.z=THREE.MathUtils.clamp(camera.position.z,-25.9,7.4);
+    hint.textContent=camera.position.z<-21
+      ?'Ketuk kotak di atas alas untuk membukanya'
+      :'Kiri: jalan · Kanan: lihat · Ketuk foto';
+  }
+
+  const k=Math.min(1,dt*10);
+  yaw+=(targetYaw-yaw)*k;
+  pitch+=(targetPitch-pitch)*k;
+  camera.rotation.y=yaw;camera.rotation.x=pitch;
+
+  gift.rotation.y+=dt*.55;
+  gift.position.y=1.62+Math.sin(performance.now()*.002)*.045;
+  petals.children.forEach((p,i)=>{
+    p.position.y-=dt*.12;
+    p.rotation.x+=dt;p.rotation.y+=dt*.7;
+    if(p.position.y<.15)p.position.y=3.2;
+  });
+
+  renderer.render(scene,camera);
 }
-requestAnimationFrame(animate);
+animate();
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
 
 const audio=document.getElementById('audio');
 addEventListener('pointerdown',()=>audio.play().catch(()=>{}),{once:true});
